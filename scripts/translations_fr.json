@@ -1,0 +1,690 @@
+{
+  "q1": {
+    "questionFr": "Examinez l'illustration. Que va faire le routeur R1 avec un paquet dont l'adresse IPv6 de destination est 2001:db8:cafe:5::1 ?",
+    "explanationFr": "La route ::/0 est la forme compressée de la route par défaut 0000:0000:0000:0000:0000:0000:0000:0000/0. La route par défaut est utilisée lorsqu'aucune route plus spécifique n'est trouvée dans la table de routage."
+  },
+  "q2": {
+    "questionFr": "Examinez l'illustration. Actuellement, le routeur R1 utilise une route EIGRP apprise de Branch2 pour atteindre le réseau 10.10.0.0/16. Quelle route statique flottante permettrait de créer une route de secours vers le réseau 10.10.0.0/16 en cas de panne de la liaison entre R1 et Branch2 ?",
+    "explanationFr": "Une route statique flottante doit avoir une distance administrative supérieure à celle de la route active dans la table de routage. Le routeur R1 utilise une route EIGRP, dont la distance administrative est de 90, pour atteindre le réseau 10.10.0.0/16. Pour servir de route de secours, la route statique flottante doit donc avoir une distance administrative supérieure à 90 et une adresse de tronçon suivant (next-hop) correspondant à l'adresse IP de l'interface série de Branch1."
+  },
+  "q3": {
+    "questionFr": "Examinez l'illustration. R1 a été configuré avec la commande de route statique ip route 209.165.200.224 255.255.255.224 S0/0/0 et, par conséquent, les utilisateurs du réseau 172.16.0.0/16 ne parviennent pas à accéder aux ressources sur Internet. Comment cette route statique doit-elle être modifiée pour permettre au trafic des utilisateurs du LAN d'accéder à Internet ?",
+    "explanationFr": "La route statique sur R1 a été mal configurée avec un réseau de destination et un masque incorrects. Le réseau de destination et le masque corrects sont 0.0.0.0 0.0.0.0."
+  },
+  "q4": {
+    "questionFr": "Quelle option présente une route statique par défaut IPv4 correctement configurée ?",
+    "explanationFr": "La route statique ip route 0.0.0.0 0.0.0.0 S0/0/0 est considérée comme une route statique par défaut et correspondra à tous les réseaux de destination."
+  },
+  "q5": {
+    "questionFr": "Examinez l'illustration. Quelle commande de route statique peut être saisie sur R1 pour transférer le trafic vers le LAN connecté à R2 ?",
+    "explanationFr": "Une route statique entièrement spécifiée doit être utilisée lorsque le tronçon suivant est une adresse link-local IPv6, car les adresses link-local ne figurent pas dans la table de routage IPv6 et ne sont uniques que sur un lien spécifique. Il est donc nécessaire d'identifier explicitement l'interface de sortie afin que le routeur sache à quel segment réseau l'adresse appartient."
+  },
+  "q6": {
+    "questionFr": "Quelle méthode permet de lancer une attaque par saut de VLAN (VLAN hopping) ?",
+    "explanationFr": "Une attaque par saut de VLAN (VLAN hopping) permet au trafic d'un VLAN d'être visible par un autre VLAN sans l'aide d'un routeur en configurant un hôte ou un commutateur pirate pour usurper la signalisation du protocole DTP (Dynamic Trunking Protocol). Cela exploite les ports de commutateur dont la fonction de Trunk automatique est activée par défaut afin d'établir une liaison Trunk non autorisée et d'accorder à l'attaquant l'accès à tous les VLAN du commutateur."
+  },
+  "q7": {
+    "questionFr": "Un analyste en cybersécurité utilise l'outil macof pour évaluer les configurations des commutateurs déployés sur le réseau dorsal (backbone) d'une organisation. Quel type d'attaque LAN l'analyste cible-t-il lors de cette évaluation ?",
+    "explanationFr": "Macof est un outil d'attaque réseau principalement utilisé pour inonder les commutateurs LAN d'adresses MAC."
+  },
+  "q8": {
+    "questionFr": "Examinez l'illustration. Un administrateur réseau configure un routeur en tant que serveur DHCPv6. L'administrateur exécute la commande show ipv6 dhcp pool pour vérifier la configuration. Quelle affirmation explique pourquoi le nombre de clients actifs est égal à 0 ?",
+    "explanationFr": "Dans une configuration DHCPv6 sans état (stateless), indiquée par la commande ipv6 nd other-config-flag, le serveur DHCPv6 ne conserve pas les informations d'état, car les adresses IPv6 des clients ne sont pas gérées par le serveur DHCP. Étant donné que les clients configurent leurs adresses IPv6 en combinant le préfixe/longueur de préfixe et un identifiant d'interface auto-généré, la configuration ipv6 dhcp pool n'a pas besoin de spécifier la plage d'adresses IPv6 valides. De plus, comme les clients utilisent l'adresse link-local de l'interface du routeur comme adresse de passerelle par défaut, l'adresse de passerelle par défaut n'est pas nécessaire."
+  },
+  "q9": {
+    "questionFr": "Examinez l'illustration. Un administrateur réseau a configuré les routeurs R1 et R2 dans le groupe HSRP 1. Après le redémarrage des routeurs, un utilisateur sur Host1 s'est plaint d'une perte de connectivité Internet. L'administrateur réseau a exécuté la commande show standby brief sur les deux routeurs pour vérifier le fonctionnement de HSRP. De plus, l'administrateur a consulté la table ARP sur Host1. Quelle entrée devrait apparaître dans la table ARP de Host1 pour permettre la connectivité à Internet ?",
+    "explanationFr": "Les hôtes envoient une requête ARP vers la passerelle par défaut, qui correspond à l'adresse IP virtuelle. Les réponses ARP provenant des routeurs HSRP contiennent l'adresse MAC virtuelle. Les tables ARP des hôtes contiendront donc une correspondance entre l'adresse IP virtuelle et l'adresse MAC virtuelle."
+  },
+  "q10": {
+    "questionFr": "Associez chaque caractéristique de transfert à son type. (Toutes les options ne sont pas utilisées.)",
+    "explanationFr": ""
+  },
+  "q11": {
+    "questionFr": "Quelle affirmation décrit correctement la manière dont un commutateur de couche 2 détermine comment transférer les trames ?",
+    "explanationFr": "Le transfert de trames à la volée (cut-through) ne lit que les 22 premiers octets d'une trame, ce qui exclut la séquence de contrôle de trame (FCS) ; par conséquent, des trames invalides peuvent être transférées. En plus des trames de diffusion (broadcast), les trames dont l'adresse MAC de destination ne figure pas dans la table CAM sont également inondées sur tous les ports actifs. Les trames unicast ne sont pas toujours transférées. Les trames reçues dont l'adresse MAC de destination est associée au port du commutateur sur lequel elles ont été reçues ne sont pas transférées, car la destination se trouve sur le segment réseau connecté à ce port."
+  },
+  "q12": {
+    "questionFr": "Quelle affirmation décrit une conséquence de l'interconnexion de plusieurs commutateurs LAN Cisco ?",
+    "explanationFr": "Dans les commutateurs LAN Cisco, la microsegmentation permet à chaque port de représenter un segment distinct, et donc chaque port de commutateur constitue un domaine de collision séparé. Cela ne change pas lorsque plusieurs commutateurs sont interconnectés. En revanche, les commutateurs LAN ne filtrent pas les trames de diffusion (broadcast). Une trame de diffusion est inondée vers tous les ports. Les commutateurs interconnectés forment donc un seul grand domaine de diffusion."
+  },
+  "q13": {
+    "questionFr": "Associez l'état de la liaison au statut de l'interface et du protocole. (Toutes les options ne sont pas utilisées.)",
+    "explanationFr": "Problème de couche 1\ndown/down\nProblème de couche 2\nup/down\nDésactivé\nadministratively down\nOpérationnel\nup/up"
+  },
+  "q14": {
+    "questionFr": "Examinez l'illustration. Comment une trame envoyée depuis PCA est-elle transférée vers PCC si la table d'adresses MAC du commutateur SW1 est vide ?",
+    "explanationFr": "Lorsqu'un commutateur démarre, sa table d'adresses MAC est vide. Le commutateur construit la table d'adresses MAC en examinant l'adresse MAC source des trames entrantes. Il effectue le transfert en se basant sur l'adresse MAC de destination figurant dans l'en-tête de la trame. Si la table d'adresses MAC ne contient aucune entrée ou si l'adresse MAC de destination n'y figure pas, le commutateur transfère la trame sur tous les ports, à l'exception du port par lequel la trame est arrivée."
+  },
+  "q15": {
+    "questionFr": "Un administrateur essaie de supprimer les configurations d'un commutateur. Après avoir exécuté la commande erase startup-config et redémarré le commutateur, il constate que les VLAN 10 et 100 existent toujours sur le commutateur. Pourquoi ces VLAN n'ont-ils pas été supprimés ?",
+    "explanationFr": "Les VLAN de plage normale (1-1005) sont stockés dans un fichier nommé vlan.dat situé dans la mémoire flash. L'effacement de la configuration de démarrage (startup-config) suivi du redémarrage du commutateur ne supprime pas automatiquement ces VLAN. Le fichier vlan.dat doit être supprimé manuellement de la mémoire flash, puis le commutateur doit être redémarré."
+  },
+  "q16": {
+    "questionFr": "Associez chaque description au type de VLAN approprié. (Toutes les options ne sont pas utilisées.)",
+    "explanationFr": "Un VLAN de données est configuré pour transporter le trafic généré par les utilisateurs. Un VLAN par défaut est le VLAN auquel appartiennent tous les ports d'un commutateur après son démarrage initial avec la configuration par défaut. Un VLAN natif est attribué à un port Trunk 802.1Q, et le trafic non étiqueté y est placé. Un VLAN de gestion est tout VLAN configuré pour accéder aux fonctions d'administration d'un commutateur. Une adresse IP et un masque de sous-réseau lui sont attribués, permettant de gérer le commutateur via HTTP, Telnet, SSH ou SNMP."
+  },
+  "q17": {
+    "questionFr": "Examinez l'illustration. Un administrateur réseau a connecté deux commutateurs ensemble à l'aide de la technologie EtherChannel. Si STP est actif, quel sera le résultat final ?",
+    "explanationFr": "Les commutateurs Cisco prennent en charge deux protocoles pour négocier un canal entre deux commutateurs : LACP et PAgP. PAgP est propriétaire de Cisco. Dans la topologie illustrée, les commutateurs sont reliés entre eux par des liaisons redondantes. Par défaut, STP est activé sur les commutateurs et bloquera les liaisons redondantes afin d'éviter les boucles."
+  },
+  "q18": {
+    "questionFr": "Quelle est une option de configuration sécurisée pour l'accès à distance à un périphérique réseau ?",
+    "explanationFr": "Secure Shell (SSH) est un protocole sécurisé qui fournit une connexion de gestion chiffrée vers un périphérique distant en utilisant un chiffrement fort, tant pour le processus d'authentification que pour les données transmises entre les appareils. Il constitue ainsi le remplacement sécurisé de Telnet, qui transmet les informations en texte clair non sécurisé."
+  },
+  "q19": {
+    "questionFr": "Quelle méthode de chiffrement sans fil est la plus sécurisée ?",
+    "explanationFr": "Les normes IEEE 802.11i et WPA2 utilisent toutes deux AES (Advanced Encryption Standard) pour le chiffrement. AES est actuellement considéré comme le protocole de chiffrement le plus robuste. WPA2 n'utilise pas TKIP (Temporal Key Integrity Protocol) ; c'est WPA qui utilise TKIP. Bien que WPA offre un chiffrement plus fort que WEP, il n'est pas aussi robuste que WPA2 (AES)."
+  },
+  "q20": {
+    "questionFr": "Après avoir connecté quatre PC aux ports du commutateur, configuré le SSID et défini les paramètres d'authentification pour un petit réseau de bureau, un technicien teste avec succès la connectivité de tous les PC connectés au commutateur et au WLAN. Un pare-feu est ensuite configuré sur l'équipement avant de le connecter à Internet. Quel type d'équipement réseau regroupe toutes les fonctionnalités décrites ?",
+    "explanationFr": "Un routeur sans fil est un équipement intégré qui combine les fonctionnalités d'un commutateur pour interconnecter des PC filaires, d'un point d'accès pour fournir une connectivité sans fil via un SSID configuré, et d'un routeur servant de passerelle par défaut pour l'accès à Internet, tout en intégrant des fonctions de pare-feu et de sécurité pour protéger le réseau local."
+  },
+  "q21": {
+    "questionFr": "Examinez l'illustration. L'hôte A a envoyé un paquet à l'hôte B. Quelles seront les adresses MAC et IP source du paquet lorsqu'il arrivera à l'hôte B ?",
+    "explanationFr": "Lorsqu'un paquet traverse le réseau, les adresses de couche 2 changent à chaque saut à mesure que le paquet est désencapsulé puis réencapsulé, tandis que les adresses de couche 3 restent inchangées."
+  },
+  "q23": {
+    "questionFr": "Examinez l'illustration. En plus des routes statiques dirigeant le trafic vers les réseaux 10.10.0.0/16 et 10.20.0.0/16, le routeur HQ est également configuré avec la commande suivante :\n\nQuel est le rôle de cette commande ?",
+    "explanationFr": "La commande ip route 0.0.0.0 0.0.0.0 serial 0/1/1 configure une route statique par défaut, également appelée route quadruple zéro, qui sert de passerelle de dernier recours en correspondant à tous les paquets ne disposant pas d'entrée plus spécifique dans la table de routage. Cela garantit que le trafic destiné à des réseaux distants inconnus, comme Internet, est transféré via l'interface série spécifiée au lieu d'être abandonné."
+  },
+  "q24": {
+    "questionFr": "Quel protocole ou quelle technologie désactive les chemins redondants afin d'éliminer les boucles de couche 2 ?",
+    "explanationFr": "Le protocole Spanning Tree Protocol (STP) est un protocole réseau de prévention des boucles spécialement conçu pour éliminer les boucles de couche 2 dans les réseaux commutés redondants. Il identifie et bloque intentionnellement les chemins physiques redondants afin qu'un seul chemin logique existe à la fois entre deux équipements, tout en conservant la capacité de débloquer automatiquement ces chemins en cas de défaillance d'une liaison active."
+  },
+  "q25": {
+    "questionFr": "Examinez l'illustration. D'après la configuration et le résultat affichés, pourquoi le VLAN 99 est-il absent ?",
+    "explanationFr": "Le VLAN 99 est le VLAN de gestion et doit être ajouté à la base de données VLAN avant d'apparaître dans le résultat de la commande show vlan. Pour ce faire, saisissez les commandes suivantes :\nSw1(config)# vlan 99\n\nSw1(config-vlan)# name Management\n\nSW1(config-vlan)# exit"
+  },
+  "q26": {
+    "questionFr": "Quels sont les deux modes VTP qui permettent la création, la modification et la suppression de VLAN sur le commutateur local ? (Choisissez deux réponses.)",
+    "explanationFr": "Les trois modes VTP sont server, client et transparent. En mode VTP server, le commutateur peut créer, modifier et supprimer des VLAN, et envoyer ces informations aux autres commutateurs appartenant au même domaine VTP. Les commutateurs en mode VTP transparent peuvent effectuer les mêmes opérations, à ceci près que les informations ne sont pas transmises aux autres commutateurs."
+  },
+  "q27": {
+    "questionFr": "Quelles sont les trois étapes à suivre avant de déplacer un commutateur Cisco vers un nouveau domaine de gestion VTP ? (Choisissez trois réponses.)",
+    "explanationFr": "Lors de l'ajout d'un nouveau commutateur dans un domaine VTP, il est essentiel de le configurer avec le nouveau nom de domaine, le mode VTP approprié, le numéro de version VTP et le mot de passe. Un commutateur ayant un numéro de révision plus élevé peut propager des VLAN non valides et effacer des VLAN valides, privant ainsi de connectivité plusieurs périphériques sur les VLAN valides."
+  },
+  "q28": {
+    "questionFr": "Un administrateur réseau prépare la mise en œuvre de Rapid PVST+ sur un réseau de production. Comment les types de liaisons Rapid PVST+ sont-ils déterminés sur les interfaces du commutateur ?",
+    "explanationFr": "Lors de la mise en œuvre de Rapid PVST+, les types de liaisons sont déterminés automatiquement, mais ils peuvent également être spécifiés manuellement. Les types de liaisons peuvent être point-to-point, shared ou edge."
+  },
+  "q29": {
+    "questionFr": "Examinez l'illustration. Tous les commutateurs affichés sont des commutateurs Cisco 2960 ayant la même priorité par défaut et fonctionnant avec la même bande passante. Quels sont les trois ports qui seront des ports désignés STP ? (Choisissez trois réponses.)",
+    "explanationFr": "Étant donné que tous les commutateurs ont la même priorité par défaut et fonctionnent avec la même bande passante, le commutateur possédant l'adresse MAC la plus faible deviendra le pont racine (root bridge). Il s'agit de SW3, et tous ses ports seront des ports désignés. SW1 possède une adresse MAC inférieure à celle de SW2 ; par conséquent, le port fa0/10 deviendra le port désigné sur cette liaison."
+  },
+  "q30": {
+    "questionFr": "Comment un routeur gérera-t-il différemment le routage statique si Cisco Express Forwarding (CEF) est désactivé ?",
+    "explanationFr": "Sur la plupart des plateformes exécutant IOS 12.0 ou une version ultérieure, Cisco Express Forwarding (CEF) est activé par défaut. Cisco Express Forwarding supprime le besoin de recherche récursive. Si Cisco Express Forwarding est désactivé, les interfaces réseau à accès multiple nécessitent des routes statiques entièrement spécifiées afin d'éviter des incohérences dans leurs tables de routage. Les interfaces point à point ne rencontrent pas ce problème, car il n'y a pas de multiples extrémités. Que Cisco Express Forwarding soit activé ou non, l'utilisation d'une interface de sortie lors de la configuration d'une route statique reste une option viable."
+  },
+  "q31": {
+    "questionFr": "Par rapport aux routes dynamiques, quels sont deux avantages de l'utilisation de routes statiques sur un routeur ? (Choisissez deux réponses.)",
+    "explanationFr": "Les routes statiques sont configurées manuellement sur un routeur. Elles ne sont pas mises à jour automatiquement et doivent être reconfigurées manuellement en cas de modification de la topologie du réseau. Ainsi, le routage statique améliore la sécurité du réseau, car il n'envoie pas de mises à jour de routage aux routeurs voisins. Les routes statiques améliorent également l'efficacité des ressources en consommant moins de bande passante et aucun cycle CPU pour calculer et communiquer les routes."
+  },
+  "q32": {
+    "questionFr": "Examinez l'illustration. Quelle route a été configurée comme route statique vers un réseau spécifique en utilisant l'adresse du tronçon suivant (next-hop) ?",
+    "explanationFr": "La lettre C dans une table de routage indique une interface active à laquelle une adresse IP est attribuée. La lettre S dans une table de routage signifie qu'une route a été installée à l'aide de la commande ip route. Deux des entrées affichées dans la table de routage sont des routes statiques vers une destination spécifique (le réseau 192.168.2.0). L'entrée comportant le S indiquant une route statique ainsi que [1/0] a été configurée à l'aide de l'adresse du tronçon suivant (next-hop). L'autre entrée (S 192.168.2.0/24 is directly connected, Serial 0/0/0) est une route statique configurée à l'aide de l'interface de sortie. L'entrée avec la route 0.0.0.0 est une route statique par défaut utilisée pour envoyer les paquets vers tout réseau de destination ne figurant pas explicitement dans la table de routage."
+  },
+  "q33": {
+    "questionFr": "Quel est l'effet de la saisie de la commande de configuration spanning-tree portfast sur un commutateur ?",
+    "explanationFr": "La commande de configuration d'interface spanning-tree portfast permet d'activer PortFast sur un port de commutateur spécifique, autorisant ainsi l'interface à contourner les états standard d'écoute (listening) et d'apprentissage (learning) du protocole STP (Spanning Tree Protocol) pour passer immédiatement de l'état de blocage (blocking) à l'état de transfert (forwarding). Cette fonctionnalité est spécialement conçue pour les ports connectés aux équipements terminaux afin de réduire le temps d'attente de convergence STP et d'éviter des problèmes tels que l'expiration des délais DHCP lors de la connexion initiale."
+  },
+  "q34": {
+    "questionFr": "Quel est le préfixe IPv6 utilisé pour les adresses link-local ?",
+    "explanationFr": "Le préfixe link-local IPv6 est FE80::/10 et est utilisé pour créer une adresse IPv6 link-local sur une interface."
+  },
+  "q35": {
+    "questionFr": "Quelles sont deux caractéristiques des ports routés sur un commutateur multicouche ? (Choisissez deux réponses.)",
+    "explanationFr": "Les ports routés sont des ports physiques qui se comportent de manière similaire à une interface de routeur. Ils ne sont associés à aucun VLAN particulier, ne prennent pas en charge les sous-interfaces et sont utilisés pour des liaisons point à point. Dans un réseau commuté, ils sont généralement configurés entre les commutateurs des couches cœur (core) et distribution. Pour configurer des ports routés, la commande d'interface no switchport doit être appliquée sur les ports appropriés."
+  },
+  "q36": {
+    "questionFr": "Un routage inter-VLAN fonctionne avec succès depuis un certain temps sur un réseau comportant plusieurs VLAN répartis sur plusieurs commutateurs. Lorsqu'une liaison Trunk inter-commutateurs tombe en panne et que le protocole STP active une liaison Trunk de secours, il est signalé que les hôtes de deux VLAN peuvent accéder à certaines ressources réseau, mais pas à toutes celles qui étaient accessibles auparavant. Les hôtes de tous les autres VLAN ne rencontrent pas ce problème. Quelle est la cause la plus probable de ce problème ?",
+    "explanationFr": "Lorsqu'une liaison Trunk de secours est activée par STP et que seuls certains VLAN spécifiques rencontrent des problèmes de connectivité tandis que les autres restent fonctionnels, la cause la plus probable est que la liste des VLAN autorisés sur l'interface de secours n'a pas été configurée pour inclure tous les ID de VLAN nécessaires. Comme les liaisons Trunk ne propagent le trafic que pour les VLAN explicitement autorisés dans leur configuration, une liste incomplète sur la liaison de secours bloquera le trafic des VLAN manquants dès que la liaison principale tombera en panne, même si le routage inter-VLAN est par ailleurs opérationnel."
+  },
+  "q37": {
+    "questionFr": "Quelle commande lance le processus de regroupement de deux interfaces physiques afin de créer un groupe EtherChannel via LACP ?",
+    "explanationFr": "Pour spécifier les interfaces d'un groupe EtherChannel, utilisez la commande de configuration globale interface range pour la plage d'interfaces concernée. La commande interface range GigabitEthernet 0/4 – 5 est l'option correcte car elle spécifie deux interfaces pour le groupe EtherChannel."
+  },
+  "q38": {
+    "questionFr": "Quelle action se produit lorsqu'une trame entrant sur un commutateur possède une adresse MAC de destination multicast ?",
+    "explanationFr": "Si l'adresse MAC de destination est une adresse de diffusion (broadcast) ou de multidiffusion (multicast), la trame est également inondée sur tous les ports, à l'exception du port d'entrée."
+  },
+  "q39": {
+    "questionFr": "Un technicien junior a ajouté une route sur un routeur LAN. Une commande traceroute vers un périphérique du nouveau réseau a révélé un mauvais chemin et un statut inaccessible. Que faut-il faire ou vérifier ?",
+    "explanationFr": "Lorsqu'un traceroute révèle un mauvais chemin ou un statut inaccessible immédiatement après l'ajout d'une route statique, cela indique généralement que la route a été configurée avec un point de sortie incorrect ; il est donc essentiel de vérifier l'interface de sortie afin de s'assurer que le routeur transfère les paquets vers le bon segment réseau plutôt que de les rediriger par erreur vers une autre interface physique ou logique."
+  },
+  "q40": {
+    "questionFr": "Sélectionnez les trois modes d'établissement de canal PAgP. (Choisissez trois réponses.)",
+    "explanationFr": "Le protocole PAgP (Port Aggregation Protocol) prend en charge trois modes d'établissement de canal : on, qui force l'interface à intégrer le canal sans échanger de paquets PAgP ; desirable, qui place l'interface en état de négociation active pour initier les négociations avec d'autres interfaces ; et auto, qui place l'interface en état de négociation passive où elle répond aux paquets PAgP reçus sans initier la négociation."
+  },
+  "q41": {
+    "questionFr": "Une route statique a été configurée sur un routeur. Cependant, le réseau de destination n'existe plus. Que doit faire un administrateur pour supprimer la route statique de la table de routage ?",
+    "explanationFr": "Lorsque le réseau de destination spécifié dans une route statique n'existe plus, la route statique reste dans la table de routage jusqu'à ce qu'elle soit supprimée manuellement à l'aide de la commande no ip route."
+  },
+  "q42": {
+    "questionFr": "Examinez l'illustration. Que peut-on conclure de la configuration affichée sur R1 ?",
+    "explanationFr": "La présence de la commande ip helper-address 10.10.10.8 sur l'interface GigabitEthernet0/0 indique que R1 agit en tant qu'agent de relais DHCPv4, ce qui permet au routeur d'intercepter les messages locaux de découverte DHCPv4 envoyés en diffusion (broadcast) et de les transférer en tant que paquets unicast vers un serveur DHCPv4 situé sur un autre sous-réseau."
+  },
+  "q43": {
+    "questionFr": "Associez chaque étape à la description correspondante de la séquence de démarrage du commutateur. (Toutes les options ne sont pas utilisées.)",
+    "explanationFr": "Les étapes sont :\n1. exécuter le POST\n2. charger le programme d'amorçage (boot loader) depuis la ROM\n3. initialisation des registres du processeur\n4. initialisation du système de fichiers flash\n5. charger l'IOS\n6. transférer le contrôle du commutateur à l'IOS"
+  },
+  "q44": {
+    "questionFr": "Examinez l'illustration. R1 a été configuré comme indiqué. Cependant, PC1 ne parvient pas à recevoir d'adresse IPv4. Quel est le problème ?",
+    "explanationFr": "La commande ip helper-address doit être appliquée sur l'interface Gi0/0. Cette commande doit être présente sur l'interface du LAN qui contient le client DHCPv4 PC1 et doit pointer vers le bon serveur DHCPv4."
+  },
+  "q45": {
+    "questionFr": "Quels sont les deux paramètres par défaut d'un routeur sans fil qui peuvent affecter la sécurité du réseau ? (Choisissez deux réponses.)",
+    "explanationFr": "Les paramètres par défaut des routeurs sans fil incluent souvent la diffusion du SSID et l'utilisation d'un mot de passe d'administration bien connu. Ces deux éléments représentent un risque de sécurité pour les réseaux sans fil. Le chiffrement WEP et le filtrage d'adresses MAC ne sont pas activés par défaut. La sélection automatique du canal sans fil ne présente aucun risque de sécurité."
+  },
+  "q46": {
+    "questionFr": "Quel est le terme courant donné aux messages de journalisation SNMP générés par les périphériques réseau et envoyés au serveur SNMP ?",
+    "explanationFr": "Les périphériques réseau supervisés par le protocole SNMP peuvent être configurés pour générer des messages de journalisation envoyés à un serveur SNMP. Ces messages, également appelés traps, contiennent tout type d'informations, allant de simples rapports d'état à des conditions critiques complexes nécessitant une attention immédiate."
+  },
+  "q47": {
+    "questionFr": "Un administrateur réseau ajoute un nouveau WLAN sur un WLC Cisco de la série 3500. Quel onglet l'administrateur doit-il utiliser pour créer une nouvelle interface VLAN destinée au nouveau WLAN ?",
+    "explanationFr": "Pour créer une nouvelle interface VLAN sur un Wireless LAN Controller (WLC) Cisco, l'administrateur doit accéder à l'onglet CONTROLLER et sélectionner le menu Interfaces, car c'est là que les interfaces virtuelles logicielles sont définies avec des identifiants VLAN et des adresses IP spécifiques avant de pouvoir être associées à un profil WLAN."
+  },
+  "q48": {
+    "questionFr": "Un administrateur réseau configure un WLAN. Pourquoi l'administrateur modifierait-il les adresses IPv4 DHCP par défaut sur un point d'accès (AP) ?",
+    "explanationFr": "Modifier les adresses IPv4 DHCP par défaut est une bonne pratique de sécurité fondamentale, car les plages d'adresses IP et les adresses d'administration par défaut des routeurs sans fil sont bien connues et faciles à trouver sur Internet. L'utilisation d'une plage autre que celle par défaut rend plus difficile pour des personnes non autorisées l'identification de la structure du réseau ou l'accès à l'interface d'administration du périphérique."
+  },
+  "q49": {
+    "questionFr": "Quelles sont les deux fonctions assurées par un WLC lors de l'utilisation d'une architecture Split MAC (contrôle d'accès au support réparti) ? (Choisissez deux réponses.)",
+    "explanationFr": "Dans l'architecture CAPWAP Split MAC, les tâches de gestion et les tâches moins sensibles au temps sont transférées au Wireless LAN Controller (WLC), qui assure notamment l'association et la réassociation des clients en itinérance (roaming) ainsi que la traduction de trames vers d'autres protocoles, tandis que le point d'accès (AP) gère les fonctions MAC temps réel telles que les balises (beacons), les réponses aux sondes (probe responses) et les accusés de réception de paquets."
+  },
+  "q50": {
+    "questionFr": "Sur quels ports de commutateur la fonction BPDU guard doit-elle être activée pour renforcer la stabilité de STP ?",
+    "explanationFr": "Les ports destinés aux utilisateurs finaux ne doivent être connectés qu'à des terminaux utilisateurs et non à d'autres commutateurs. Pour empêcher l'ajout d'un commutateur au réseau sur un port utilisateur, BPDU guard place immédiatement le port à l'état error-disabled si une BPDU est reçue sur ce port. Toutefois, si PortFast n'est pas configuré sur un port utilisateur, BPDU guard n'est pas activé sur ce port."
+  },
+  "q51": {
+    "questionFr": "Quelle attaque réseau est atténuée par l'activation de BPDU guard ?",
+    "explanationFr": "Plusieurs mécanismes de stabilité STP sont recommandés pour atténuer les attaques par manipulation STP :\nPortFast – utilisé pour faire passer immédiatement une interface configurée en port d'accès ou en trunk de l'état de blocage (blocking) à l'état de transmission (forwarding). Appliqué à tous les ports utilisateurs.\nBPDU guard – place immédiatement en état error-disabled un port qui reçoit une BPDU. Appliqué à tous les ports utilisateurs. La réception de BPDU peut correspondre à une tentative non autorisée d'ajout d'un commutateur au réseau.\nRoot guard – empêche un commutateur de devenir le pont racine (root switch). Appliqué à tous les ports où le pont racine ne doit pas se trouver.\nLoop guard – détecte les liaisons unidirectionnelles pour empêcher les ports alternatifs ou racines de devenir des ports désignés. Appliqué à tous les ports qui sont ou peuvent devenir non désignés."
+  },
+  "q52": {
+    "questionFr": "Pourquoi la fonction DHCP snooping est-elle requise lors de l'utilisation de Dynamic ARP Inspection (DAI) ?",
+    "explanationFr": "DAI s'appuie sur le DHCP snooping. Le DHCP snooping écoute les échanges de messages DHCP et construit une base de données de liaisons (bindings database) contenant des tuples valides (adresse MAC, adresse IP, interface VLAN).\nLorsque DAI est activé, le commutateur rejette tout paquet ARP si l'adresse MAC source et l'adresse IP source ne correspondent pas à une entrée de la base de données de liaisons du DHCP snooping. Il est toutefois possible de contourner cette contrainte à l'aide de mappages statiques. Les mappages statiques sont utiles lorsque des hôtes utilisent des adresses IP statiques, que le DHCP snooping ne peut pas être exécuté ou que d'autres commutateurs du réseau n'exécutent pas Dynamic ARP Inspection. Un mappage statique associe une adresse IP à une adresse MAC sur un VLAN."
+  },
+  "q53": {
+    "questionFr": "Reportez-vous à l'illustration. Le routeur R1 entretient une relation de voisinage OSPF avec le routeur du FAI via le réseau 192.168.0.32. La liaison sur le réseau 192.168.0.36 doit servir de secours lorsque la liaison OSPF tombe en panne. La commande de route statique flottante ip route 0.0.0.0 0.0.0.0 S0/0/1 100 a été saisie sur R1, et le trafic utilise désormais la liaison de secours même lorsque la liaison OSPF est active et opérationnelle. Quelle modification doit être apportée à la commande de route statique afin que le trafic n'utilise la liaison OSPF que lorsqu'elle est active ?",
+    "explanationFr": "Le problème avec la route statique flottante actuelle est que la distance administrative est définie à une valeur trop basse. La distance administrative doit être supérieure à celle d'OSPF, qui est de 110, afin que le routeur n'utilise la liaison OSPF que lorsqu'elle est active (et ne bascule sur la route statique flottante qu'en cas de panne d'OSPF)."
+  },
+  "q54": {
+    "questionFr": "Reportez-vous à l'illustration. Quelle est la métrique utilisée pour acheminer un paquet de données ayant l'adresse IPv6 de destination 2001:DB8:ACAD:E:240:BFF:FED4:9DD2 ?",
+    "explanationFr": "L'adresse IPv6 de destination 2001:DB8:ACAD:E:240:BFF:FED4:9DD2 appartient au réseau 2001:DB8:ACAD:E::/64. Dans la table de routage, la route permettant d'acheminer le paquet utilise Serial 0/0/1 comme interface de sortie et présente un coût de 2682112."
+  },
+  "q55": {
+    "questionFr": "Un administrateur réseau configure un nouveau commutateur Cisco pour un accès d'administration à distance. Quels sont les trois éléments qui doivent être configurés sur le commutateur pour cette tâche ? (Choisissez trois réponses.)",
+    "explanationFr": "Pour permettre l'accès d'administration à distance, le commutateur Cisco doit être configuré avec une adresse IP et une passerelle par défaut. De plus, les lignes vty doivent être configurées pour autoriser les connexions Telnet ou SSH. Une adresse de bouclage (loopback), un VLAN par défaut et une configuration de domaine VTP ne sont pas nécessaires pour l'administration à distance du commutateur."
+  },
+  "q56": {
+    "questionFr": "Reportez-vous à l'illustration. Quelle instruction affichée dans le résultat permet au routeur R1 de répondre aux requêtes DHCPv6 sans état (stateless) ?",
+    "explanationFr": "La commande d'interface ipv6 nd other-config-flag permet d'envoyer des messages RA sur cette interface en indiquant que des informations supplémentaires sont disponibles auprès d'un serveur DHCPv6 sans état (stateless)."
+  },
+  "q57": {
+    "questionFr": "Reportez-vous à l'illustration. Un commutateur de couche 3 assure le routage pour trois VLAN et est connecté à un routeur pour la connectivité Internet. Quelles sont les deux configurations à appliquer au commutateur ? (Choisissez deux réponses.)",
+    "explanationFr": "La commande no switchport permet d'attribuer une adresse IP à un port de commutateur, qui devient alors un port routé. La commande ip routing active le routage sur un commutateur. Utilisez la commande interface vlan x sur le commutateur pour configurer le routage pour tout VLAN rattaché au commutateur, y compris le VLAN de gestion. Aucun VLAN de gestion n'apparaît dans ce scénario, mais les commandes interface vlan 5 et interface vlan 6, accompagnées d'une adresse IP et d'un masque de sous-réseau appropriés pour chaque VLAN, doivent être utilisées sur le commutateur de l'illustration. Il n'est pas nécessaire d'ajouter une adresse IP ou d'utiliser la commande no shutdown sur le VLAN 1 car le VLAN 1 n'est pas utilisé dans cette conception et qu'il est actif (« up and up ») par défaut."
+  },
+  "q58": {
+    "questionFr": "Un technicien dépanne un WLAN lent et décide d'utiliser l'approche de séparation du trafic (« split-the-traffic »). Quels sont les deux paramètres qui doivent être configurés pour cela ? (Choisissez deux réponses.)",
+    "explanationFr": "L'approche « split-the-traffic » (séparation du trafic) optimise les performances sans fil en utilisant les bandes 2,4 GHz et 5 GHz comme deux réseaux distincts afin de gérer plus efficacement le flux de données. Dans cette configuration, la bande 5 GHz est dédiée au trafic à large bande passante et sensible à la latence, comme la diffusion multimédia (streaming), car elle est moins encombrée et dispose de davantage de canaux sans interférences, tandis que la bande 2,4 GHz est utilisée pour les tâches basiques non sensibles au temps telles que la navigation web et la messagerie électronique."
+  },
+  "q59": {
+    "questionFr": "Une entreprise vient de changer de FAI. Le FAI a terminé et vérifié la connexion entre son site et l'entreprise. Cependant, les employés de l'entreprise ne parviennent pas à accéder à Internet. Que faut-il faire ou vérifier ?",
+    "explanationFr": "Lors du passage à un nouveau FAI, une nouvelle route statique par défaut (0.0.0.0/0) doit être configurée pour pointer vers la passerelle du nouveau fournisseur. Toutefois, si l'ancienne route par défaut reste présente dans la table de routage, le routeur peut continuer à rediriger le trafic destiné à Internet vers la liaison inactive de l'ancien fournisseur. La suppression de la route obsolète garantit que le routeur utilise correctement le nouveau chemin comme passerelle de dernier recours pour tout le trafic destiné à Internet."
+  },
+  "q60": {
+    "questionFr": "Quelles informations un commutateur utilise-t-il pour remplir sa table d'adresses MAC ?",
+    "explanationFr": "Pour maintenir la table d'adresses MAC, le commutateur utilise l'adresse MAC source des paquets entrants ainsi que le port par lequel ces paquets entrent. L'adresse de destination est utilisée pour sélectionner le port de sortie."
+  },
+  "q61": {
+    "questionFr": "Reportez-vous à l'illustration. Un administrateur réseau examine la configuration du commutateur S1. Quel protocole a été implémenté pour regrouper plusieurs ports physiques en une seule liaison logique ?",
+    "explanationFr": "Le protocole EtherChannel PAgP assure le regroupement d'interfaces physiques et utilise les modes auto et desirable. Le protocole EtherChannel LACP assure le regroupement d'interfaces physiques et utilise les modes passive et active. Les protocoles DTP et STP ne sont pas utilisés pour regrouper plusieurs interfaces physiques en une seule liaison logique."
+  },
+  "q62": {
+    "questionFr": "Quel type de route statique est configuré avec une distance administrative plus élevée afin de fournir une route de secours à une route apprise par un protocole de routage dynamique ?",
+    "explanationFr": "Il existe quatre types principaux de routes statiques. Les routes statiques flottantes sont des routes de secours qui sont placées dans la table de routage en cas de perte d'une route principale. Une route statique récapitulative agrège plusieurs routes en une seule, réduisant ainsi la taille de la table de routage. Les routes statiques standard sont des routes saisies manuellement dans la table de routage. Les routes statiques par défaut créent une passerelle de dernier recours."
+  },
+  "q63": {
+    "questionFr": "Quelle action se produit lorsqu'une trame entrant dans un commutateur possède une adresse MAC de destination unicast présente dans la table d'adresses MAC ?",
+    "explanationFr": "Lors de la phase de transmission (forwarding) du fonctionnement d'un commutateur, si l'adresse MAC de destination est une adresse unicast trouvée dans la table d'adresses MAC, le commutateur utilise l'entrée existante pour acheminer la trame exclusivement par le port de sortie associé plutôt que de l'inonder (flooding). En revanche, des actions telles que la mise à jour des temporisateurs de rafraîchissement ou le remplacement d'entrées se produisent lors de la phase d'apprentissage, lors de l'examen de l'adresse MAC source."
+  },
+  "q64": {
+    "questionFr": "L'illustration montre deux PC nommés PC A et PC B, deux routeurs nommés R1 et R2, ainsi que deux commutateurs. PC A possède l'adresse 172.16.1.1/24 et est connecté à un commutateur relié à une interface de R1 ayant l'adresse IP 172.16.1.254. PC B possède l'adresse 172.16.2.1/24 et est connecté à un commutateur relié à une autre interface de R1 ayant l'adresse IP 172.16.2.254. L'interface série de R1 possède l'adresse 172.16.3.1 et est connectée à l'interface série de R2 ayant l'adresse 172.16.3.2/24. R2 est connecté au nuage Internet. Quelle commande permettra de créer une route statique sur R2 afin d'atteindre PC B ?",
+    "explanationFr": "La syntaxe correcte est :\nrouter(config)# ip route destination-network destination-mask {next-hop-ip-address | exit-interface}\nSi l'interface de sortie locale est utilisée à la place de l'adresse IP du tronçon suivant, la route s'affichera comme une route directement connectée au lieu d'une route statique dans la table de routage. Comme le réseau à atteindre est 172.16.2.0 et que l'adresse IP du tronçon suivant est 172.16.3.1, la commande est R2(config)# ip route 172.16.2.0 255.255.255.0 172.16.3.1"
+  },
+  "q65": {
+    "questionFr": "Quel protocole ou quelle technologie permet de transmettre des données sur des liaisons redondantes entre commutateurs ?",
+    "explanationFr": "EtherChannel est une technologie d'agrégation de liaisons qui regroupe plusieurs liaisons Ethernet physiques en une seule liaison logique, permettant de transmettre des données simultanément sur des chemins redondants sans que ceux-ci soient bloqués par le protocole Spanning Tree Protocol (STP). Alors que STP empêche les boucles en désactivant les chemins redondants, EtherChannel permet à ces liaisons physiques de rester actives et fonctionnelles en les faisant apparaître comme une connexion unique sur le réseau."
+  },
+  "q66": {
+    "questionFr": "Reportez-vous à l'illustration. Quels sont les trois hôtes qui recevront les requêtes ARP provenant de l'hôte A, en supposant que le port Fa0/4 sur les deux commutateurs soit configuré pour transporter le trafic de plusieurs VLAN ? (Choisissez trois réponses.)",
+    "explanationFr": "Les requêtes ARP sont envoyées sous forme de diffusions (broadcasts). Cela signifie que la requête ARP n'est envoyée qu'à l'intérieur d'un VLAN spécifique. Les hôtes du VLAN 1 ne recevront que les requêtes ARP provenant des hôtes du VLAN 1. Les hôtes du VLAN 2 ne recevront que les requêtes ARP provenant des hôtes du VLAN 2."
+  },
+  "q67": {
+    "questionFr": "Reportez-vous à l'illustration. L'administrateur réseau configure les deux commutateurs comme indiqué. Cependant, l'hôte C ne parvient pas à exécuter un ping vers l'hôte D et l'hôte E ne parvient pas à exécuter un ping vers l'hôte F. Quelle action l'administrateur doit-il entreprendre pour permettre cette communication ?",
+    "explanationFr": "Si un port de trunk est en mode de négociation DTP auto, un trunk sera formé si le port du commutateur adjacent est configuré en mode trunk ou dynamic desirable."
+  },
+  "q68": {
+    "questionFr": "Quel est l'effet de la saisie de la commande de configuration shutdown sur un commutateur ?",
+    "explanationFr": "La commande de configuration d'interface shutdown sert à désactiver administrativement un port de commutateur, ce qui empêche tout trafic d'être envoyé ou reçu via cette interface. L'exécution de cette commande sur tous les ports inutilisés est une bonne pratique de sécurité fondamentale pour protéger un réseau contre tout accès non autorisé en veillant à ce que ces points d'entrée physiques restent inactifs jusqu'à ce qu'ils soient nécessaires."
+  },
+  "q69": {
+    "questionFr": "Quelle serait la raison principale pour laquelle un attaquant lancerait une attaque par débordement d'adresses MAC (MAC address overflow) ?",
+    "explanationFr": "Une attaque par débordement d'adresses MAC (ou MAC flooding) vise à remplir la table d'adresses MAC du commutateur avec de fausses entrées, obligeant le commutateur à traiter toutes les trames entrantes suivantes comme du trafic unicast inconnu. Lorsque cela se produit, le commutateur inonde ces trames par tous les ports du VLAN, ce qui permet à l'attaquant d'utiliser un logiciel d'analyse de paquets (packet sniffing) pour capturer et consulter des données destinées à d'autres périphériques."
+  },
+  "q70": {
+    "questionFr": "Au cours du processus AAA, à quel moment l'autorisation est-elle mise en œuvre ?",
+    "explanationFr": "L'autorisation AAA est mise en œuvre immédiatement après que l'utilisateur a été authentifié auprès d'une source de données AAA spécifique."
+  },
+  "q71": {
+    "questionFr": "La politique de sécurité d'une entreprise exige que toutes les adresses MAC soient apprises dynamiquement et ajoutées à la fois à la table d'adresses MAC et à la configuration en cours (running configuration) sur chaque commutateur. Quelle configuration de sécurité de port (port security) permet d'atteindre cet objectif ?",
+    "explanationFr": "Avec l'adressage MAC sécurisé rémanent (sticky), les adresses MAC peuvent être soit apprises dynamiquement, soit configurées manuellement, puis stockées dans la table d'adresses et ajoutées au fichier de configuration en cours. En revanche, l'adressage MAC sécurisé dynamique permet l'apprentissage dynamique d'adresses MAC qui sont stockées uniquement dans la table d'adresses."
+  },
+  "q72": {
+    "questionFr": "Quelles sont les trois normes Wi-Fi qui fonctionnent dans la bande de fréquences 2,4 GHz ? (Choisissez trois réponses.)",
+    "explanationFr": "Les normes 802.11b et 802.11g fonctionnent dans la bande 2,4 GHz, et la norme 802.11n peut fonctionner dans la bande 2,4 GHz ou dans la bande 5 GHz. Les normes 802.11a et 802.11ac fonctionnent uniquement dans la bande de fréquences 5 GHz."
+  },
+  "q73": {
+    "questionFr": "Pour obtenir une vue d'ensemble de l'état du Spanning Tree d'un réseau commuté, un ingénieur réseau exécute la commande show spanning-tree sur un commutateur. Quelles sont les deux informations affichées par cette commande ? (Choisissez deux réponses.)",
+    "explanationFr": "La commande show spanning-tree affiche l'état de STP pour tous les VLAN définis sur un commutateur ainsi que d'autres informations, notamment le BID du pont racine (root bridge). Elle n'affiche pas le nombre de paquets de diffusion reçus sur les ports. L'adresse IP de l'interface VLAN de gestion n'est pas liée à STP et est affichée par la commande show running-configuration."
+  },
+  "q74": {
+    "questionFr": "Reportez-vous à l'illustration. Quelle liaison trunk ne transmettra aucun trafic une fois le processus d'élection du pont racine terminé ?",
+    "explanationFr": "S4 possède l'identifiant de pont (bridge ID) le plus bas ; S4 est donc le pont racine (root bridge). Comme le coût du chemin S1-S2-S4 est inférieur au coût du chemin S1-S3-S4, le chemin S1-S2-S4 est le chemin privilégié pour que S1 atteigne S4. Ainsi, STP placera le port Fa0/1 de S1 à l'état de blocage (blocking), et la liaison trunk Trunk2 ne transmettra aucun trafic."
+  },
+  "q75": {
+    "questionFr": "Quelle méthode d'attribution de préfixe IPv6 repose sur le préfixe contenu dans les messages RA ?",
+    "explanationFr": "L'autoconfiguration d'adresse sans état (SLAAC - Stateless Address Autoconfiguration) s'appuie sur les informations reçues dans les messages d'annonce de routeur (RA) pour créer automatiquement une adresse IPv6. Les messages RA contiennent des informations telles que le préfixe réseau et la longueur du préfixe, que l'hôte combine avec un identifiant d'interface afin de former une adresse IPv6 unicast unique."
+  },
+  "q76": {
+    "questionFr": "Quels sont les deux protocoles utilisés pour assurer une authentification AAA basée sur serveur ? (Choisissez deux réponses.)",
+    "explanationFr": "L'authentification AAA basée sur serveur utilise un serveur d'authentification externe TACACS ou RADIUS pour gérer une base de données de noms d'utilisateur et de mots de passe. Lorsqu'un client établit une connexion avec un périphérique sur lequel AAA est activé, ce périphérique authentifie le client en interrogeant les serveurs d'authentification."
+  },
+  "q77": {
+    "questionFr": "Un administrateur réseau configure un WLAN. Pourquoi l'administrateur désactiverait-il la fonction de diffusion du SSID ?",
+    "explanationFr": "La désactivation de la fonction de diffusion du SSID, également appelée masquage du SSID (SSID cloaking), empêche un point d'accès (AP) d'inclure le nom du réseau dans ses trames balises (beacon frames) périodiques. Bien que cela n'offre pas une sécurité robuste face à des attaquants expérimentés, cela masque efficacement le réseau aux personnes occasionnelles ou aux utilisateurs non autorisés qui recherchent les réseaux sans fil disponibles, car ils doivent configurer manuellement le SSID sur leurs appareils pour tenter une connexion."
+  },
+  "q78": {
+    "questionFr": "Quelle technique d'atténuation permet d'empêcher des serveurs pirates de fournir de faux paramètres de configuration IP aux clients ?",
+    "explanationFr": "Tout comme Dynamic ARP Inspection (DAI), IP Source Guard (IPSG) doit vérifier la validité des liaisons entre adresses MAC et adresses IP. Pour ce faire, IPSG utilise la base de données de liaisons construite par le DHCP snooping."
+  },
+  "q79": {
+    "questionFr": "Un administrateur réseau configure la fonction de sécurité de port (port security) sur un commutateur. La politique de sécurité précise que chaque port d'accès doit autoriser jusqu'à deux adresses MAC. Lorsque le nombre maximal d'adresses MAC est atteint, une trame ayant une adresse MAC source inconnue est rejetée et une notification est envoyée au serveur syslog. Quel mode de violation de sécurité doit être configuré pour chaque port d'accès ?",
+    "explanationFr": "Dans l'implémentation de la sécurité de port, une interface peut être configurée selon l'un des trois modes de violation suivants :\nProtect – une violation de sécurité de port amène l'interface à rejeter les paquets dont l'adresse source est inconnue, sans qu'aucune notification ne soit envoyée.\nRestrict – une violation de sécurité de port amène l'interface à rejeter les paquets dont l'adresse source est inconnue et à envoyer une notification indiquant qu'une violation de sécurité s'est produite.\nShutdown – une violation de sécurité de port place immédiatement l'interface en état error-disabled et éteint le voyant LED du port. Aucune notification n'est envoyée pour signaler la violation de sécurité."
+  },
+  "q80": {
+    "questionFr": "Quel protocole ou quelle technologie définit un groupe de routeurs dont l'un est défini comme actif (active) et un autre comme secours (standby) ?",
+    "explanationFr": "Hot Standby Router Protocol (HSRP) est un protocole FHRP (First Hop Redundancy Protocol) propriétaire de Cisco conçu pour assurer la redondance de la passerelle par défaut. Il fonctionne en regroupant plusieurs routeurs physiques en un seul routeur virtuel où un équipement est élu comme actif (active) pour acheminer les paquets, tandis qu'un autre est désigné comme secours (standby) pour surveiller le groupe et prendre le relais du transfert en cas de défaillance du routeur actif."
+  },
+  "q81": {
+    "questionFr": "Reportez-vous à l'illustration. Après avoir tenté de saisir la configuration affichée sur le routeur RTA, un administrateur reçoit une erreur et les utilisateurs du VLAN 20 signalent qu'ils ne peuvent pas joindre les utilisateurs du VLAN 30. Quelle est la cause du problème ?",
+    "explanationFr": "Les adresses IP 192.168.2.49/27 et 192.168.3.62/27 appartiennent au même sous-réseau 192.168.3.32/27. Les adresses IPv4 d'hôte valides sont comprises entre 192.168.3.33 et 192.168.3.62."
+  },
+  "q82": {
+    "questionFr": "Quelles sont les trois paires de modes de trunking qui établiront une liaison trunk fonctionnelle entre deux commutateurs Cisco ? (Choisissez trois réponses.)",
+    "explanationFr": "Le protocole DTP (Dynamic Trunking Protocol) gère la négociation des trunks entre ports de commutateurs Cisco en point-à-point. Dynamic desirable est un mode actif qui lance la négociation et établit avec succès un trunk fonctionnel lorsque le voisin est configuré en mode trunk, dynamic desirable ou dynamic auto. En revanche, si les deux extrémités sont en mode dynamic auto, elles attendent toutes deux passivement que l'autre lance la négociation, ce qui aboutit à une liaison d'accès sans trunking."
+  },
+  "q83": {
+    "questionFr": "Un technicien configure un routeur pour une petite entreprise disposant de plusieurs WLAN et n'a pas besoin de la complexité d'un protocole de routage dynamique. Que faut-il faire ou vérifier ?",
+    "explanationFr": "Dans les petits réseaux où la complexité d'un protocole de routage dynamique n'est pas requise, des routes statiques sont utilisées pour définir manuellement les chemins vers les segments réseau internes. De plus, une route statique par défaut (0.0.0.0/0) est configurée pour servir de « passerelle de dernier recours », dirigeant tout le trafic destiné à Internet vers le routeur du tronçon suivant du fournisseur d'accès."
+  },
+  "q84": {
+    "questionFr": "Une entreprise déploie un réseau sans fil dans un centre de distribution situé dans la banlieue de Boston. L'entrepôt est assez grand et nécessite l'utilisation de plusieurs points d'accès. Comme certains appareils de l'entreprise fonctionnent encore en 2,4 GHz, l'administrateur réseau décide de déployer la norme 802.11g. Quelles attributions de canaux sur les différents points d'accès garantiront que les canaux sans fil ne se chevauchent pas ?",
+    "explanationFr": "Dans le domaine nord-américain, 11 canaux sont autorisés pour les réseaux sans fil à 2,4 GHz. Parmi ces 11 canaux, la combinaison des canaux 1, 6 et 11 constitue la seule combinaison de canaux sans chevauchement."
+  },
+  "q85": {
+    "questionFr": "Un administrateur réseau d'une petite agence de publicité configure la sécurité du WLAN à l'aide de la méthode WPA2 PSK. De quel identifiant les utilisateurs de bureau ont-ils besoin pour connecter leurs ordinateurs portables au WLAN ?",
+    "explanationFr": "Lorsqu'un WLAN est configuré avec WPA2 PSK, les utilisateurs sans fil doivent connaître la clé prépartagée (pre-shared key) pour s'associer et s'authentifier auprès du point d'accès (AP)."
+  },
+  "q86": {
+    "questionFr": "Reportez-vous à l'illustration. Quels sont les rôles de port possibles pour les ports A, B, C et D dans ce réseau où RSTP est activé ?",
+    "explanationFr": "Comme S1 est le pont racine (root bridge), B est un port désigné (designated port), et C et D sont des ports racines (root ports). RSTP prend en charge un nouveau type de port, le port alternatif (alternate port) à l'état de rejet (discarding), qui peut correspondre au port A dans ce scénario."
+  },
+  "q87": {
+    "questionFr": "Reportez-vous à l'illustration. Quelle route statique un technicien informatique saisirait-il pour créer une route de secours vers le réseau 172.16.1.0 qui ne soit utilisée qu'en cas de défaillance de la route principale apprise par RIP ?",
+    "explanationFr": "Une route statique de secours est appelée route statique flottante. Une route statique flottante possède une distance administrative supérieure à la distance administrative d'une autre route statique ou d'une route dynamique."
+  },
+  "q88": {
+    "questionFr": "Quel plan d'atténuation est le plus efficace pour contrer une attaque DoS provoquant un débordement de la table d'adresses MAC ?",
+    "explanationFr": "Une attaque par débordement de la table d'adresses MAC (CAM), un débordement de mémoire tampon et l'usurpation d'adresse MAC peuvent tous être atténués en configurant la sécurité des ports (Port Security). Un administrateur réseau ne souhaite généralement pas désactiver STP, car celui-ci empêche les boucles de couche 2. DTP est désactivé pour empêcher les attaques par saut de VLAN (VLAN hopping). Placer les ports inutilisés dans un VLAN inutilisé empêche toute connectivité filaire non autorisée."
+  },
+  "q89": {
+    "questionFr": "Un ingénieur réseau dépanne un réseau sans fil récemment déployé qui utilise les dernières normes 802.11. Lorsque les utilisateurs accèdent à des services nécessitant une large bande passante, comme le streaming vidéo, les performances du réseau sans fil sont médiocres. Pour améliorer les performances, l'ingénieur réseau décide de configurer un SSID sur la bande de fréquences 5 GHz et de former les utilisateurs à utiliser ce SSID pour les services de streaming multimédia. Pourquoi cette solution est-elle susceptible d'améliorer les performances du réseau sans fil pour ce type de service ?",
+    "explanationFr": "La portée sans fil est déterminée par l'antenne du point d'accès et sa puissance de sortie, et non par la bande de fréquences utilisée. Dans ce scénario, il est indiqué que tous les utilisateurs disposent de cartes réseau sans fil conformes à la dernière norme et peuvent donc tous accéder à la bande 5 GHz. Bien que certains utilisateurs puissent trouver contraignant de basculer sur la bande 5 GHz pour accéder aux services de streaming, c'est le plus grand nombre de canaux disponibles, et pas seulement le nombre réduit d'utilisateurs, qui améliorera les performances du réseau."
+  },
+  "q90": {
+    "questionFr": "Quel message DHCPv4 un client envoie-t-il pour accepter une adresse IPv4 proposée par un serveur DHCP ?",
+    "explanationFr": "Lorsqu'un client DHCP reçoit des messages DHCPOFFER, il envoie un message DHCPREQUEST en diffusion (broadcast) dans deux buts. Premièrement, il indique au serveur DHCP ayant fait l'offre qu'il souhaite accepter celle-ci et lier l'adresse IP. Deuxièmement, il informe tous les autres serveurs DHCP ayant répondu que leurs offres sont déclinées."
+  },
+  "q91": {
+    "questionFr": "Examinez l'illustration. Quelle adresse MAC de destination est utilisée lorsque des trames sont envoyées du poste de travail vers la passerelle par défaut ?",
+    "explanationFr": "L'adresse IP du routeur virtuel sert de passerelle par défaut pour tous les postes de travail. Par conséquent, l'adresse MAC renvoyée au poste de travail par le protocole ARP (Address Resolution Protocol) sera l'adresse MAC du routeur virtuel."
+  },
+  "q92": {
+    "questionFr": "Une fois qu'un hôte a généré une adresse IPv6 à l'aide du processus DHCPv6 ou SLAAC, comment vérifie-t-il que cette adresse est unique et donc utilisable ?",
+    "explanationFr": "Avant qu'un hôte puisse réellement configurer et utiliser une adresse IPv6 apprise via SLAAC ou DHCPv6, il doit vérifier qu'aucun autre hôte n'utilise déjà cette adresse. Pour s'assurer que l'adresse est bien unique, l'hôte envoie un message ICMPv6 Neighbor Solicitation (sollicitation de voisin) à cette adresse. Si aucun message Neighbor Advertisement (annonce de voisin) n'est reçu en retour, l'hôte considère l'adresse comme unique et la configure sur l'interface."
+  },
+  "q93": {
+    "questionFr": "Associez chaque rôle au type de message DHCP correspondant. (Toutes les options ne sont pas utilisées.)",
+    "explanationFr": "DHCPv4 utilise quatre messages principaux (DORA) : DHCPDISCOVER localise tout serveur DHCP disponible sur le réseau ; DHCPOFFER propose un bail IP au client ; DHCPREQUEST identifie explicitement le serveur et l'offre de bail que le client accepte ; DHCPACK accuse réception et finalise le bail. DHCPNAK n'est envoyé que lorsqu'un bail demandé n'est pas valide ou ne peut pas être accordé."
+  },
+  "q94": {
+    "questionFr": "Quel protocole ajoute de la sécurité aux connexions à distance ?",
+    "explanationFr": "SSH permet à un technicien de se connecter de manière sécurisée à un équipement réseau distant à des fins de surveillance et de dépannage. HTTP gère les requêtes de pages web. FTP gère le transfert de fichiers. NetBEUI n'est pas routé sur Internet. POP télécharge les e-mails depuis les serveurs de messagerie."
+  },
+  "q95": {
+    "questionFr": "Examinez l'illustration. Un administrateur réseau vérifie la configuration du routage inter-VLAN. Les utilisateurs signalent que PC2 ne peut pas communiquer avec PC1. D'après le résultat affiché, quelle est la cause possible du problème ?",
+    "explanationFr": "En configuration router-on-a-stick, la configuration de la sous-interface doit correspondre au numéro de VLAN dans la commande d'encapsulation ; dans ce cas, la commande encapsulation dot1Q 10 doit être utilisée pour le VLAN 10. Puisque des sous-interfaces sont utilisées, il n'est pas nécessaire de configurer d'adresse IP sur l'interface physique Gi0/0. Le mode trunk est configuré sur le port du commutateur relié au routeur. Les sous-interfaces sont activées dès leur création."
+  },
+  "q96": {
+    "questionFr": "Examinez l'illustration. Un administrateur réseau configure le routage inter-VLAN sur un réseau. Pour l'instant, un seul VLAN est utilisé, mais d'autres seront bientôt ajoutés. Quel est le paramètre manquant représenté par le point d'interrogation surligné dans l'illustration ?",
+    "explanationFr": "La commande complète serait encapsulation dot1q 7. La partie encapsulation dot1q de la commande active le trunking et identifie le type de trunking à utiliser. Le chiffre 7 identifie le numéro du VLAN."
+  },
+  "q97": {
+    "questionFr": "Associez chaque type de message DHCP à sa description. (Toutes les options ne sont pas utilisées.)",
+    "explanationFr": "Placez les options dans l'ordre suivant :\nun client envoyant un message initial pour trouver un serveur DHCP - DHCPDISCOVER\nun serveur DHCP répondant à la requête initiale d'un client - DHCPOFFER\nle client acceptant l'adresse IP fournie par le serveur DHCP - DHCPREQUEST\nle serveur DHCP confirmant que le bail a été accepté - DHCPACK"
+  },
+  "q98": {
+    "questionFr": "Quelle attaque réseau vise à provoquer un DoS pour les clients en les empêchant d'obtenir un bail DHCP ?",
+    "explanationFr": "Les attaques par épuisement DHCP (DHCP starvation) sont lancées par un attaquant dans le but de provoquer un DoS pour les clients DHCP. Pour y parvenir, l'attaquant utilise un outil qui envoie de nombreux messages DHCPDISCOVER afin d'obtenir en bail l'ensemble du pool d'adresses IP disponibles, en privant ainsi les hôtes légitimes."
+  },
+  "q99": {
+    "questionFr": "Examinez l'illustration. Si les adresses IP du routeur passerelle par défaut et du serveur DNS sont correctes, quel est le problème de configuration ?",
+    "explanationFr": "Dans cette configuration, la liste des adresses exclues doit inclure l'adresse attribuée au routeur passerelle par défaut. La commande devrait donc être ip dhcp excluded-address 192.168.10.1 192.168.10.9."
+  },
+  "q100": {
+    "questionFr": "Examinez l'illustration. Un administrateur réseau a ajouté un nouveau sous-réseau au réseau et doit permettre aux hôtes de ce sous-réseau de recevoir des adresses IPv4 depuis le serveur DHCPv4.\nQuelles deux commandes permettront aux hôtes du nouveau sous-réseau de recevoir des adresses du serveur DHCPv4 ? (Choisissez deux réponses.)",
+    "explanationFr": "Vous avez besoin de l'interface du routeur connectée au nouveau sous-réseau et de l'adresse du serveur DHCP.\nLa commande ip helper-address est utilisée pour configurer un routeur en tant que relais DHCPv4. Cette commande doit être placée sur l'interface orientée vers les clients DHCPv4. Lorsqu'elle est appliquée sur l'interface du routeur, celle-ci reçoit les messages DHCPv4 en diffusion (broadcast) et les transfère en monodiffusion (unicast) vers l'adresse IP du serveur DHCPv4."
+  },
+  "q101": {
+    "questionFr": "Quel protocole ou quelle technologie utilise la paire IP source vers IP de destination comme mécanisme d'équilibrage de charge ?",
+    "explanationFr": "EtherChannel est une technologie d'agrégation de liens qui regroupe plusieurs liaisons physiques en une seule liaison logique afin d'augmenter la bande passante et d'assurer la redondance. L'un de ses principaux avantages est la capacité d'effectuer un équilibrage de charge entre les liaisons physiques agrégées, ce qui peut être mis en œuvre à l'aide de mécanismes tels que IP source vers IP de destination ou MAC source vers MAC de destination, selon la plateforme matérielle."
+  },
+  "q102": {
+    "questionFr": "Quel protocole doit être désactivé pour contribuer à atténuer les attaques sur les VLAN ?",
+    "explanationFr": "Le protocole DTP (Dynamic Trunking Protocol) doit être désactivé pour atténuer les attaques par saut de VLAN (VLAN hopping), car un acteur malveillant peut usurper la signalisation DTP pour amener un port de commutateur à établir un lien trunk non autorisé. Une fois le trunk établi, l'attaquant peut accéder à tous les VLAN du commutateur. L'atténuation consiste à désactiver les négociations DTP à la fois sur les ports d'accès (en les configurant en mode access statique) et sur les ports trunk (à l'aide de la commande switchport nonegotiate) afin de garantir que le trunking ne soit activé que manuellement."
+  },
+  "q103": {
+    "questionFr": "Quel protocole ou quelle technologie nécessite que les commutateurs soient en mode serveur ou en mode client ?",
+    "explanationFr": "VTP (VLAN Trunking Protocol) est un protocole propriétaire Cisco utilisé pour synchroniser et gérer la base de données des VLAN sur plusieurs commutateurs d'un réseau. Il nécessite que les commutateurs soient configurés dans des modes spécifiques pour fonctionner : le mode Server (par défaut) permet aux administrateurs de créer, modifier ou supprimer des VLAN, tandis que le mode Client empêche les modifications locales et impose au commutateur de recevoir et stocker les informations de VLAN provenant d'un serveur VTP."
+  },
+  "q104": {
+    "questionFr": "Pour quelles deux raisons un administrateur réseau segmenterait-il un réseau à l'aide d'un commutateur de couche 2 ? (Choisissez deux réponses.)",
+    "explanationFr": "Un commutateur a la capacité de créer des connexions point-à-point temporaires entre les équipements réseau émetteur et récepteur directement raccordés. Les deux équipements bénéficient ainsi d'une connectivité en duplex intégral (full-duplex) à pleine bande passante pendant la transmission."
+  },
+  "q105": {
+    "questionFr": "Quelle commande permet à un routeur de commencer à envoyer des messages lui permettant de configurer une adresse link-local sans utiliser de serveur DHCPv6 ?",
+    "explanationFr": "Pour activer IPv6 sur un routeur, vous devez utiliser la commande de configuration globale ipv6 unicast-routing ou la commande de configuration d'interface ipv6 enable. Cela équivaut à saisir ip routing pour activer le routage IPv4 sur un routeur lorsqu'il a été désactivé. Gardez à l'esprit qu'IPv4 est activé par défaut sur un routeur, contrairement à IPv6 qui ne l'est pas par défaut."
+  },
+  "q106": {
+    "questionFr": "Un administrateur réseau utilise le modèle router-on-a-stick pour configurer un commutateur et un routeur en vue du routage inter-VLAN. Quelle configuration doit être appliquée sur le port du commutateur connecté au routeur ?",
+    "explanationFr": "Le port du commutateur connecté à l'interface du routeur doit être configuré en tant que port trunk. Une fois configuré en port trunk, il n'appartient plus à un VLAN particulier et achemine le trafic provenant de différents VLAN."
+  },
+  "q107": {
+    "questionFr": "Quelles sont trois techniques permettant d'atténuer les attaques sur les VLAN ? (Choisissez trois réponses.)",
+    "explanationFr": "L'atténuation d'une attaque sur les VLAN peut être réalisée en désactivant le protocole DTP (Dynamic Trunking Protocol), en configurant manuellement les ports en mode trunk et en attribuant le VLAN natif des liaisons trunk à un VLAN inutilisé."
+  },
+  "q108": {
+    "questionFr": "Associez les types de messages DHCP à l'ordre des étapes du processus DHCPv4. (Toutes les options ne sont pas utilisées.)",
+    "explanationFr": "Le message DHCPDISCOVER en diffusion (broadcast) permet de localiser les serveurs DHCPv4 sur le réseau. Lorsque le serveur DHCPv4 reçoit un message DHCPDISCOVER, il réserve une adresse IPv4 disponible à attribuer en bail au client et lui envoie un message DHCPOFFER en monodiffusion (unicast). Lorsque le client reçoit le DHCPOFFER du serveur, il renvoie un message DHCPREQUEST. À la réception du message DHCPREQUEST, le serveur répond par un message DHCPACK en monodiffusion. DHCPREPLY et DHCPINFORMATION-REQUEST sont des messages DHCPv6."
+  },
+  "q109": {
+    "questionFr": "Dans quelle situation un technicien utiliserait-il la commande show interfaces sur un commutateur ?",
+    "explanationFr": "La commande show interfaces est utile pour détecter les erreurs de support physique, vérifier si des paquets sont envoyés et reçus, et déterminer si des trames trop courtes (runts), trop longues (giants), des erreurs CRC, des réinitialisations d'interface ou d'autres erreurs se sont produits. Les problèmes d'accessibilité vers un réseau distant sont généralement causés par une passerelle par défaut mal configurée ou un autre problème de routage, et non par un problème de commutateur. La commande show mac address-table affiche l'adresse MAC d'un équipement directement raccordé."
+  },
+  "q110": {
+    "questionFr": "Quel est l'inconvénient de la méthode de base de données locale pour sécuriser l'accès aux équipements, qui peut être résolu en utilisant AAA avec des serveurs centralisés ?",
+    "explanationFr": "La méthode de base de données locale pour sécuriser l'accès aux équipements utilise des noms d'utilisateur et des mots de passe configurés localement sur le routeur. Cela permet aux administrateurs de savoir qui s'est connecté à l'équipement et à quel moment. Les mots de passe peuvent également être chiffrés dans la configuration. Toutefois, les informations de compte doivent être configurées sur chaque équipement auquel ce compte doit avoir accès, ce qui rend cette solution très difficile à faire évoluer à grande échelle."
+  },
+  "q111": {
+    "questionFr": "Quelle action entreprend un client DHCPv4 s'il reçoit plusieurs messages DHCPOFFER provenant de plusieurs serveurs DHCP ?",
+    "explanationFr": "S'il existe plusieurs serveurs DHCP sur un réseau, il est possible qu'un client reçoive plusieurs messages DHCPOFFER. Dans ce cas, le client n'envoie qu'un seul message DHCPREQUEST, qui précise le serveur dont il accepte l'offre."
+  },
+  "q112": {
+    "questionFr": "Examinez l'illustration. L'administrateur réseau configure la fonctionnalité Port Security sur le commutateur SWC. Il a exécuté la commande show port-security interface fa 0/2 pour vérifier la configuration. Que peut-on conclure du résultat affiché ? (Choisissez trois réponses.)",
+    "explanationFr": "Comme le compteur de violations de sécurité est à 0, aucune violation ne s'est produite. Le système indique que 3 adresses MAC sont autorisées sur le port fa0/2, mais une seule a été configurée et aucune adresse MAC sticky n'a été apprise. Le port est actif, comme l'indique l'état du port secure-up. Le mode de violation détermine l'action effectuée lorsqu'un équipement non autorisé est raccordé au port. Un port doit être en mode access pour pouvoir activer et utiliser Port Security."
+  },
+  "q113": {
+    "questionFr": "Quelle méthode d'authentification sans fil dépend d'un serveur d'authentification RADIUS ?",
+    "explanationFr": "WPA2 Enterprise s'appuie sur un serveur RADIUS externe pour authentifier les clients lorsqu'ils tentent de se connecter. WEP et WPA/WPA2 Personal utilisent tous deux une clé prépartagée que les clients doivent connaître pour s'authentifier."
+  },
+  "q114": {
+    "questionFr": "Un administrateur réseau a découvert qu'un utilisateur envoie une trame 802.1Q à double étiquette (double-tagged) vers un commutateur. Quelle est la meilleure solution pour prévenir ce type d'attaque ?",
+    "explanationFr": "Une attaque par double étiquetage (double-tagging) est unidirectionnelle et nécessite précisément que l'attaquant soit connecté à un port appartenant au même VLAN que le VLAN natif du port trunk. Lorsque cette condition est remplie, le premier commutateur retire l'étiquette externe (le VLAN natif) et transfère la trame sans étiquette, laissant l'étiquette interne cachée être traitée par le second commutateur. La meilleure solution consiste à s'assurer que les ports d'accès des utilisateurs sont affectés à des VLAN distincts des VLAN natifs utilisés sur les liaisons trunk, ce qui supprime la condition préalable à l'attaque."
+  },
+  "q115": {
+    "questionFr": "Examinez l'illustration. Quelles deux conclusions peut-on tirer du résultat affiché ? (Choisissez deux réponses.)",
+    "explanationFr": "Selon les indicateurs (Flags) fournis dans le résultat, la lettre \"D\" indique que le canal et ses ports membres (Fa0/1 et Fa0/2) sont inactifs (down). Le port-channel est identifié comme Po2, ce qui signifie que l'ID du port-channel est 2. De plus, la lettre \"S\" indique qu'il s'agit d'un EtherChannel de couche 2, et non de couche 3."
+  },
+  "q116": {
+    "questionFr": "Associez le numéro d'étape à la séquence des phases qui se produisent lors du processus de basculement HSRP. (Toutes les options ne sont pas utilisées.)",
+    "explanationFr": "HSRP (Hot Standby Router Protocol) est un protocole propriétaire Cisco conçu pour permettre le basculement transparent d'un équipement IPv4 de premier saut."
+  },
+  "q117": {
+    "questionFr": "Sur la page Summary d'un WLC Cisco 3504 (Advanced > Summary), quel onglet permet à un administrateur réseau de configurer un WLAN particulier avec une politique WPA2 ?",
+    "explanationFr": "L'onglet WLANs de la page avancée Summary du WLC Cisco 3504 permet à l'utilisateur d'accéder à la configuration des WLAN, y compris la sécurité, la QoS et le mappage de politiques."
+  },
+  "q118": {
+    "questionFr": "Examinez l'illustration. Un ingénieur réseau configure le routage IPv6 sur le réseau. Quelle commande exécutée sur le routeur HQ configurera une route par défaut vers Internet afin d'acheminer les paquets destinés à un réseau IPv6 absent de la table de routage ?",
+    "explanationFr": "Une route statique par défaut IPv6 utilise le préfixe ::/0, où la longueur de préfixe /0 indique qu'aucun bit n'a besoin de correspondre à l'adresse IP de destination pour que la route soit utilisée. Sur le routeur HQ, l'interface Serial 0/1/1 est le point de sortie directement connecté à Internet ; par conséquent, spécifier cette interface dans la commande garantit que tout le trafic ne correspondant pas à une route plus spécifique est acheminé vers le FAI."
+  },
+  "q119": {
+    "questionFr": "Les utilisateurs se plaignent d'un accès sporadique à Internet chaque après-midi. Que faut-il faire ou vérifier ?",
+    "explanationFr": "Un accès Internet sporadique survenant à des moments précis (comme chaque après-midi) indique souvent qu'une liaison réseau est saturée en raison d'un volume de trafic élevé. Lorsque l'état du réseau change ou que des liaisons sont congestionnées, les administrateurs doivent utiliser des outils de dépannage pour vérifier l'éventuelle saturation, celle-ci provoquant une connectivité intermittente plutôt qu'une panne complète de routage."
+  },
+  "q120": {
+    "questionFr": "Quelle action se produit lorsque l'adresse MAC source d'une trame entrant dans un commutateur figure dans la table d'adresses MAC en étant associée à un autre port ?",
+    "explanationFr": "Lors du processus d'apprentissage, si un commutateur reçoit une trame et constate que l'adresse MAC source existe déjà dans sa table d'adresses MAC mais est associée à un autre port, il interprète cela comme un changement d'emplacement de cet équipement. Le commutateur remplace alors l'ancienne entrée par le numéro de port le plus récent et met à jour le compteur d'actualisation afin de conserver des informations de commutation exactes."
+  },
+  "q121": {
+    "questionFr": "Un administrateur réseau configure un WLAN. Pourquoi utiliserait-il un contrôleur WLAN ?",
+    "explanationFr": "Un contrôleur WLAN (WLC) est utilisé pour gérer de manière centralisée et configurer automatiquement plusieurs points d'accès légers (LAP) et des WLAN à l'aide du protocole CAPWAP. Alors que les points d'accès autonomes (AP) nécessitent une configuration manuelle fastidieuse pour chaque équipement, un WLC facilite la configuration groupée, permettant à un administrateur de gérer simultanément de nombreux AP comme un système unique, ce qui est essentiel pour l'évolutivité dans les grands environnements réseau."
+  },
+  "q122": {
+    "questionFr": "Un nouveau commutateur de couche 3 est connecté à un routeur et est en cours de configuration pour le routage inter-VLAN. Quelles sont trois des cinq étapes requises pour cette configuration ? (Choisissez trois réponses.)",
+    "explanationFr": "Étapes pour configurer un commutateur de couche 3 afin qu'il route avec un routeur :\nÉtape 1. Configurer le port routé.\nÉtape 2. Activer le routage.\nÉtape 3. Configurer le routage.\nÉtape 4. Vérifier le routage.\nÉtape 5. Vérifier la connectivité."
+  },
+  "q123": {
+    "questionFr": "Quelles trois affirmations décrivent avec exactitude les paramètres de duplex et de vitesse sur les commutateurs Cisco 2960 ? (Choisissez trois réponses.)",
+    "explanationFr": "Les commutateurs Cisco 2960 permettent aux administrateurs de configurer manuellement les paramètres de vitesse et de duplex pour chaque port à l'aide des commandes d'interface speed et duplex. Bien que les ports utilisent par défaut l'autonégociation, une défaillance de ce processus entraîne des paramètres incompatibles, pouvant provoquer d'importants problèmes de connectivité. De plus, lorsqu'un port est réglé sur une vitesse de 1000 Mbit/s (Gigabit Ethernet), le port du commutateur est limité à un fonctionnement en mode full-duplex uniquement."
+  },
+  "q124": {
+    "questionFr": "Examinez l'illustration. Un administrateur réseau configure R1 pour le routage inter-VLAN entre le VLAN 10 et le VLAN 20. Cependant, les équipements du VLAN 10 et du VLAN 20 ne peuvent pas communiquer. D'après la configuration présentée dans l'illustration, quelle est une cause possible du problème ?",
+    "explanationFr": "Dans une configuration router-on-a-stick, chaque sous-interface doit être affectée au bon VLAN à l'aide de la commande encapsulation dot1q vlan-id. L'illustration montre deux erreurs : premièrement, \"dot10\" est un nom de protocole incorrect (il devrait s'agir de dot1q), et deuxièmement, la seconde sous-interface est affectée au VLAN 2 (encapsulation dot10 2) au lieu du VLAN 20 prévu, associé au sous-réseau 192.168.20.0/24."
+  },
+  "q125": {
+    "questionFr": "Un administrateur réseau utilise la commande de configuration globale spanning-tree portfast bpduguard default pour activer la protection BPDU (BPDU guard) sur un commutateur. Cependant, BPDU guard n'est pas activé sur tous les ports d'accès. Quelle est la cause du problème ?",
+    "explanationFr": "BPDU guard peut être activé globalement sur tous les ports où PortFast est activé à l'aide de la commande de configuration globale spanning-tree portfast bpduguard default. Si PortFast n'est pas configuré, BPDU guard n'est pas activé."
+  },
+  "q126": {
+    "questionFr": "Quels deux types de protocoles Spanning Tree peuvent provoquer des flux de trafic sous-optimaux parce qu'ils supposent une seule instance Spanning Tree pour l'ensemble du réseau ponté ? (Choisissez deux réponses.)",
+    "explanationFr": "STP et RSTP supposent une seule instance Spanning Tree IEEE 802.1D pour l'ensemble du réseau ponté, quel que soit le nombre de VLAN, ce qui peut entraîner des flux de trafic sous-optimaux. PVST+ fournit une instance Spanning Tree distincte pour chaque VLAN configuré. Rapid PVST+ fournit une instance 802.1w distincte par VLAN, et MSTP associe plusieurs VLAN ayant les mêmes besoins de flux de trafic à une même instance Spanning Tree tout en permettant plusieurs instances pour des flux de trafic différents."
+  },
+  "q127": {
+    "questionFr": "Examinez l'illustration. Un administrateur réseau configure le routeur R1 pour l'attribution d'adresses IPv6. D'après la configuration partielle affichée, quel schéma d'attribution d'adresses IPv6 unicast globales l'administrateur prévoit-il de mettre en œuvre ?",
+    "explanationFr": "La commande ipv6 nd managed-config-flag est utilisée pour positionner le drapeau M (Managed Address Configuration) à 1 dans les messages ICMPv6 Router Advertisement (RA). L'activation de ce drapeau informe les hôtes qu'ils doivent contacter un serveur DHCPv6 avec état (stateful) pour obtenir leur adresse IPv6 unicast globale ainsi que toutes les autres informations de configuration réseau, plutôt que d'utiliser SLAAC."
+  },
+  "q128": {
+    "questionFr": "Un ingénieur WLAN déploie un WLC et cinq points d'accès (AP) sans fil utilisant le protocole CAPWAP avec la fonctionnalité DTLS pour sécuriser le plan de contrôle des équipements réseau. Lors des tests du réseau sans fil, l'ingénieur WLAN remarque que le trafic de données échangé entre le WLC et les AP circule en texte clair et n'est pas chiffré. Quelle en est la raison la plus probable ?",
+    "explanationFr": "TLS est un protocole qui assure la sécurité entre l'AP et le WLC. Il leur permet de communiquer à l'aide d'un chiffrement et empêche l'écoute clandestine ou l'altération.\nDTLS est activé par défaut pour sécuriser le canal de contrôle CAPWAP, mais est désactivé par défaut pour le canal de données. Tout le trafic de gestion et de contrôle CAPWAP échangé entre un AP et un WLC est chiffré et sécurisé par défaut afin d'assurer la confidentialité du plan de contrôle et de prévenir les attaques de l'homme du milieu (MITM)."
+  },
+  "q129": {
+    "questionFr": "Un nouveau commutateur doit être ajouté à un réseau existant dans un bureau distant. L'administrateur réseau ne souhaite pas que les techniciens du bureau distant puissent ajouter de nouveaux VLAN sur le commutateur, mais celui-ci doit recevoir les mises à jour de VLAN du domaine VTP. Quelles deux étapes doivent être effectuées pour configurer VTP sur le nouveau commutateur afin de répondre à ces exigences ? (Choisissez deux réponses.)",
+    "explanationFr": "Avant de placer le commutateur dans le bon domaine VTP et en mode client, le commutateur doit être connecté à un autre commutateur du domaine VTP via une liaison trunk afin de pouvoir recevoir et transmettre les informations VTP."
+  },
+  "q130": {
+    "questionFr": "Examinez l'illustration. Supposons que l'alimentation électrique principale vient d'être rétablie. PC3 émet une requête DHCP IPv4 en diffusion (broadcast). Vers quel port SW1 transférera-t-il cette requête ?",
+    "explanationFr": "Lorsqu'un commutateur reçoit une trame de diffusion (broadcast), telle qu'une requête DHCP Discover, il suit une règle de commutation précise : il inonde (flood) la trame sur tous les ports disponibles du même VLAN, à l'exception du port par lequel la trame est entrée dans le commutateur (le port d'entrée). Dans cette topologie en étoile, PC3 envoie la requête via le port Fa0/4 ; par conséquent, SW1 transférera cette diffusion vers tous les autres ports actifs, à savoir Fa0/1 (le serveur DHCP), Fa0/2 (PC1) et Fa0/3 (PC2). Bien que le rétablissement de l'alimentation implique que le commutateur soit en cours de convergence STP, la logique de transfert des diffusions reste définie par l'exclusion du port source."
+  },
+  "q131": {
+    "questionFr": "Quelle action se produit lorsque l'adresse MAC source d'une trame entrant dans un commutateur ne figure pas dans la table d'adresses MAC ?",
+    "explanationFr": "Chaque trame qui entre dans un commutateur est analysée afin d'obtenir de nouvelles informations lors du processus d'apprentissage. Si le commutateur examine l'adresse MAC source et constate qu'elle n'existe pas dans la table d'adresses MAC, il ajoute cette adresse MAC ainsi que le numéro du port d'entrée (ingress) à la table. Cela permet au commutateur d'alimenter sa base de données afin de transférer efficacement les futures trames destinées à cet équipement."
+  },
+  "q132": {
+    "questionFr": "Des employés ne parviennent pas à se connecter aux serveurs situés sur l'un des réseaux internes. Que faut-il faire ou vérifier ?",
+    "explanationFr": "Lorsque la connectivité vers un réseau interne spécifique est perdue, l'administrateur réseau doit déterminer si le chemin physique ou logique est actif. La commande show ip interface brief est un outil de dépannage fondamental qui fournit un résumé rapide de l'état (status) et du protocole (protocol) de toutes les interfaces, permettant au technicien de voir immédiatement si une interface est en panne ou a été désactivée administrativement. Bien que la vérification d'une saturation excessive soit utile en cas de problèmes sporadiques, une impossibilité totale de connexion nécessite généralement de vérifier d'abord l'état opérationnel des interfaces."
+  },
+  "q133": {
+    "questionFr": "Quel est l'effet de la commande de configuration ip dhcp snooping saisie sur un commutateur ?",
+    "explanationFr": "La commande de configuration globale ip dhcp snooping permet d'activer la fonctionnalité de sécurité DHCP snooping sur le commutateur. Il s'agit de la première étape indispensable avant qu'un administrateur puisse configurer des interfaces fiables (trusted) ou activer la fonctionnalité sur des VLAN spécifiques afin d'atténuer les attaques par usurpation DHCP (DHCP spoofing) et par épuisement DHCP (DHCP starvation)."
+  },
+  "q134": {
+    "questionFr": "Un administrateur remarque qu'un grand nombre de paquets sont abandonnés sur l'un des routeurs de succursale. Que faut-il faire ou vérifier ?",
+    "explanationFr": "Lorsqu'un administrateur observe qu'un grand nombre de paquets sont abandonnés, cela traduit souvent une congestion ou une saturation excessive de la liaison. Les liaisons réseau peuvent être soumises à des pics où le volume de trafic dépasse leurs capacités, ce qui entraîne des pertes de paquets. En vérifiant les statistiques (telles que les compteurs d'interface ou les abandons en file d'attente), un administrateur peut déterminer si la charge de trafic excède la capacité de la liaison, une cause fréquente de dégradation des performances sur les routeurs de succursale."
+  },
+  "q135": {
+    "questionFr": "Quelles sont deux caractéristiques d'un commutateur qui peuvent contribuer à réduire la congestion du réseau ? (Choisissez deux réponses.)",
+    "explanationFr": "La commutation interne rapide (fast internal switching) s'appuie sur des bus internes à haut débit ou une mémoire partagée pour offrir des performances élevées lors du traitement des données. Des tampons de trames volumineux (large frame buffers) permettent de stocker temporairement davantage de trames reçues, ce qui évite leur abandon lors des rafales de trafic ou lors du transfert de données d'un port d'entrée à haut débit vers un port de sortie plus lent."
+  },
+  "q136": {
+    "questionFr": "Quel est le résultat de l'interconnexion de deux commutateurs ou plus ?",
+    "explanationFr": "Lorsque deux commutateurs ou plus sont reliés entre eux, la taille du domaine de diffusion (broadcast) augmente, tout comme le nombre de domaines de collision. Le nombre de domaines de diffusion n'augmente que lorsque des routeurs sont ajoutés."
+  },
+  "q138": {
+    "questionFr": "Les utilisateurs d'une succursale parvenaient à accéder à un site le matin, mais n'ont plus aucune connectivité avec ce site depuis l'heure du déjeuner. Que faut-il faire ou vérifier ?",
+    "explanationFr": "Lorsque la connectivité vers un site distant est soudainement perdue, l'administrateur doit vérifier que le chemin existe toujours dans la base de données du routeur. Une route statique n'est installée et conservée dans la table de routage que tant que l'interface de sortie associée est active ; si la liaison physique ou logique tombe en panne, le routeur supprime automatiquement la route. L'utilisation de la commande show ip route permet de confirmer si la route a disparu à la suite d'une défaillance d'interface ou d'un changement de topologie."
+  },
+  "q139": {
+    "questionFr": "Quel est l'effet de la commande de configuration switchport port-security saisie sur un commutateur ?",
+    "explanationFr": "La commande switchport port-security est une commande de configuration d'interface utilisée pour activer la sécurité des ports (Port Security) sur un port de commutateur spécifique. Une fois saisie, le commutateur commence à sécuriser le port en limitant le nombre d'adresses MAC autorisées (1 par défaut) et en appliquant un mode de violation (shutdown par défaut) si un équipement non autorisé est détecté. Contrairement au DHCP snooping, la sécurité des ports n'est pas activée globalement, mais doit être configurée individuellement sur chaque port d'accès ou port trunk."
+  },
+  "q140": {
+    "questionFr": "Un administrateur réseau configure un WLAN. Pourquoi l'administrateur utiliserait-il plusieurs points d'accès légers (lightweight APs) ?",
+    "explanationFr": "Les points d'accès légers (LAP, Lightweight APs) sont des équipements gérés par contrôleur qui ne nécessitent aucune configuration initiale et communiquent avec un contrôleur WLAN (WLC) à l'aide de protocoles tels que CAPWAP ou LWAPP. Le principal avantage de l'utilisation de plusieurs LAP est qu'ils permettent à un administrateur réseau de gérer de manière centralisée et de configurer automatiquement un grand nombre de points d'accès comme un système unique via le WLC. Cette architecture facilite la configuration et la gestion groupées efficaces de plusieurs WLAN, ce qui est essentiel pour l'évolutivité dans les environnements d'entreprise."
+  },
+  "q141": {
+    "questionFr": "Reportez-vous à l'illustration. PC-A et PC-B appartiennent tous deux au VLAN 60. PC-A ne parvient pas à communiquer avec PC-B. Quel est le problème ?",
+    "explanationFr": "Comme PC-A et PC-B sont connectés à des commutateurs différents, le trafic entre eux doit transiter par la liaison trunk. Les liaisons trunk peuvent être configurées pour n'autoriser que le trafic de certains VLAN à traverser la liaison. Dans ce scénario, le VLAN 60, auquel sont associés PC-A et PC-B, n'a pas été autorisé sur la liaison, comme le montre le résultat de la commande show interfaces trunk."
+  },
+  "q142": {
+    "questionFr": "Un administrateur réseau configure un WLAN. Pourquoi l'administrateur utiliserait-il des serveurs RADIUS sur le réseau ?",
+    "explanationFr": "Un serveur RADIUS est requis pour le mode de sécurité Enterprise afin de fournir des services d'authentification, d'autorisation et de traçabilité (AAA). Contrairement au mode Personal qui utilise une clé prépartagée unique, RADIUS exige que les utilisateurs fournissent leur propre nom d'utilisateur et mot de passe uniques. Cela permet à l'administrateur de restreindre l'accès aux seuls utilisateurs autorisés, de gérer les comptes utilisateurs de façon centralisée et de conserver un journal d'audit détaillé de l'activité réseau individuelle."
+  },
+  "q143": {
+    "questionFr": "Quel est l'effet de la commande de configuration switchport mode access saisie sur un commutateur ?",
+    "explanationFr": "La commande switchport mode access place une interface en mode permanent sans trunk (accès uniquement). En définissant explicitement le port comme un port d'accès, elle désactive les négociations DTP (trunking automatique), ce qui constitue une mesure de sécurité essentielle pour atténuer les attaques par saut de VLAN (VLAN hopping), lors desquelles un acteur malveillant pourrait tenter d'usurper des signaux de trunking pour accéder à des VLAN non autorisés."
+  },
+  "q144": {
+    "questionFr": "Un administrateur réseau a configuré un routeur pour un fonctionnement en DHCPv6 sans état (stateless). Cependant, les utilisateurs signalent que les postes de travail ne reçoivent pas les informations relatives au serveur DNS. Quelles sont les deux lignes de configuration du routeur à vérifier pour s'assurer que le service DHCPv6 sans état est correctement configuré ? (Choisissez deux réponses.)",
+    "explanationFr": "Pour utiliser la méthode DHCPv6 sans état (stateless), le routeur doit indiquer aux clients DHCPv6 de configurer une adresse IPv6 via SLAAC et de contacter le serveur DHCPv6 pour obtenir des paramètres de configuration supplémentaires, tels que l'adresse du serveur DNS. Cela s'effectue à l'aide de la commande ipv6 nd other-config-flag saisie en mode de configuration d'interface. L'adresse du serveur DNS est quant à elle spécifiée dans la configuration ipv6 dhcp pool."
+  },
+  "q145": {
+    "questionFr": "Un administrateur réseau configure un WLAN. Pourquoi l'administrateur désactiverait-il la fonction de diffusion du SSID ?",
+    "explanationFr": "La désactivation de la diffusion du SSID, également appelée masquage du SSID (SSID cloaking), empêche un point d'accès (AP) d'inclure le nom du réseau dans ses trames balises (beacon) périodiques. Bien que cela n'offre pas une sécurité robuste contre des attaquants expérimentés, cette mesure permet de masquer efficacement le réseau aux personnes extérieures occasionnelles ou aux utilisateurs non autorisés qui recherchent les réseaux sans fil disponibles, car ils doivent configurer manuellement le SSID sur leurs appareils pour tenter de se connecter."
+  },
+  "q146": {
+    "questionFr": "Reportez-vous à l'illustration. Un administrateur tente d'installer une route statique IPv6 sur le routeur R1 pour joindre le réseau raccordé au routeur R2. Après la saisie de la commande de route statique, la connectivité vers le réseau échoue toujours. Quelle erreur a été commise dans la configuration de la route statique ?",
+    "explanationFr": "Dans cet exemple, l'interface indiquée dans la route statique est incorrecte. L'interface doit être l'interface de sortie sur R1, à savoir s0/0/0."
+  },
+  "q147": {
+    "questionFr": "Quelle action se produit lorsqu'une trame entrant dans un commutateur possède une adresse MAC de destination unicast qui ne figure pas dans la table d'adresses MAC ?",
+    "explanationFr": "Lorsqu'un commutateur reçoit une trame contenant une adresse MAC de destination unicast qui ne figure pas dans sa table d'adresses MAC, il ne sait pas quel port spécifique utiliser pour le transfert. Par conséquent, il traite la trame comme un unicast inconnu (unknown unicast) et l'inonde sur tous les ports disponibles appartenant au même VLAN, à l'exception du port d'entrée (le port par lequel la trame est initialement entrée dans le commutateur). Ce mécanisme garantit que le destinataire prévu reçoive la trame afin que le commutateur puisse ensuite apprendre son emplacement à partir de la réponse."
+  },
+  "q148": {
+    "questionFr": "Un technicien junior a ajouté une route sur un routeur LAN. Un traceroute vers un équipement du nouveau réseau a révélé un chemin erroné et un état inaccessible. Que faut-il faire ou vérifier ?",
+    "explanationFr": "Lorsqu'un traceroute révèle un chemin erroné ou un état inaccessible immédiatement après l'ajout d'une route statique, cela indique généralement que la route a été configurée avec un point de sortie incorrect ; il est donc essentiel de vérifier l'interface de sortie afin de s'assurer que le routeur transmet les paquets vers le segment réseau prévu plutôt que de les acheminer à tort via une autre interface physique ou logique."
+  },
+  "q149": {
+    "questionFr": "Quel est l'effet de la commande de configuration ip arp inspection vlan 10 saisie sur un commutateur ?",
+    "explanationFr": "La commande de configuration globale ip arp inspection vlan 10 permet d'activer l'inspection ARP dynamique (DAI, Dynamic ARP Inspection) pour le VLAN spécifié. DAI est une fonctionnalité de sécurité qui contribue à prévenir l'usurpation ARP (ARP spoofing) en interceptant les paquets ARP sur les ports non fiables et en les validant par rapport à une table de liaison DHCP snooping ; par conséquent, le DHCP snooping doit être activé sur le VLAN et sur les interfaces fiables avant que DAI puisse fonctionner."
+  },
+  "q150": {
+    "questionFr": "Quel protocole ou quelle technologie gère les négociations de trunk entre les commutateurs ?",
+    "explanationFr": "Le protocole DTP (Dynamic Trunking Protocol) est un protocole propriétaire Cisco spécialement conçu pour gérer automatiquement la négociation de trunk entre des commutateurs voisins. Il fonctionne en point à point pour déterminer si une liaison doit devenir un trunk ou rester un port d'accès, simplifiant et accélérant ainsi le processus de configuration du réseau."
+  },
+  "q151": {
+    "questionFr": "Un administrateur réseau configure un WLAN. Pourquoi l'administrateur appliquerait-il WPA2 avec AES sur le WLAN ?",
+    "explanationFr": "WPA2 utilise la norme de chiffrement AES (Advanced Encryption Standard) pour protéger les données sans fil. Le chiffrement assure la confidentialité en garantissant que, même si les données sont interceptées, elles ne peuvent pas être déchiffrées dans un délai raisonnable. De plus, il garantit l'intégrité grâce à l'utilisation de CCMP, qui permet aux hôtes récepteurs de détecter si les bits chiffrés ou non chiffrés ont été modifiés pendant la transmission."
+  },
+  "q152": {
+    "questionFr": "Des utilisateurs d'un réseau local (LAN) ne parviennent pas à accéder à un serveur web de l'entreprise, mais réussissent à accéder à d'autres ressources. Que faut-il faire ou vérifier ?",
+    "explanationFr": ""
+  },
+  "q153": {
+    "questionFr": "Quel préfixe IPv6 est conçu pour les communications link-local ?",
+    "explanationFr": "Les adresses IPv6 link-local sont conçues pour la communication entre des équipements situés sur la même liaison réseau locale et ne sont pas routables au-delà de ce segment. Ces adresses commencent toujours par le préfixe FE80. Chaque interface compatible IPv6 doit impérativement posséder une adresse link-local pour assurer les fonctions réseau locales."
+  },
+  "q154": {
+    "questionFr": "Quel est l'effet de la commande de configuration ip dhcp snooping limit rate 6 saisie sur un commutateur ?",
+    "explanationFr": "La commande ip dhcp snooping limit rate est utilisée sur les interfaces non fiables afin d'atténuer les attaques par épuisement DHCP (DHCP starvation). Elle limite le nombre de messages de découverte DHCP pouvant être reçus sur un port chaque seconde ; si cette limite (ici, 6 paquets par seconde) est dépassée, l'interface peut être placée à l'état err-disabled (désactivée pour cause d'erreur) afin de protéger les ressources du serveur DHCP."
+  },
+  "q155": {
+    "questionFr": "Un administrateur réseau configure un WLAN. Pourquoi l'administrateur modifierait-il les adresses IPv4 DHCP par défaut sur un point d'accès (AP) ?",
+    "explanationFr": "La modification des adresses IPv4 DHCP par défaut constitue une bonne pratique de sécurité fondamentale, car les plages d'adresses IP et les adresses de gestion par défaut des routeurs sans fil sont bien connues et faciles à trouver sur Internet ; l'utilisation d'une plage autre que celle par défaut complique donc l'identification de la structure du réseau ou l'accès à l'interface de gestion de l'équipement par des personnes extérieures non autorisées."
+  },
+  "q156": {
+    "questionFr": "Quel est l'effet de la commande de configuration ip arp inspection validate src-mac saisie sur un commutateur ?",
+    "explanationFr": "La commande ip arp inspection validate src-mac est une fonctionnalité complémentaire de DAI utilisée pour prévenir l'usurpation ARP (ARP spoofing). Elle demande spécifiquement au commutateur de vérifier l'adresse MAC source dans l'en-tête Ethernet et de la comparer à l'adresse MAC de l'expéditeur figurant dans le corps du paquet ARP. Si ces deux adresses de couche 2 ne correspondent pas, le paquet ARP est considéré comme non valide et est abandonné."
+  },
+  "q157": {
+    "questionFr": "Quel protocole ou quelle technologie est un protocole propriétaire Cisco activé automatiquement sur les commutateurs 2960 ?",
+    "explanationFr": "Le protocole DTP (Dynamic Trunking Protocol) est un protocole propriétaire Cisco qui est activé automatiquement sur les commutateurs Catalyst des séries 2960 et 3650. Son état par défaut sur ces commutateurs est dynamic auto, ce qui permet à l'interface de négocier automatiquement une liaison trunk si l'équipement voisin est configuré en mode trunk ou desirable. Bien que le protocole STP (Spanning Tree Protocol) soit également activé par défaut, le protocole de base (802.1D) est une norme IEEE, et EtherChannel doit être configuré manuellement."
+  },
+  "q158": {
+    "questionFr": "Quelle adresse et quelle longueur de préfixe sont utilisées lors de la configuration d'une route statique IPv6 par défaut ?",
+    "explanationFr": "L'adresse IPv6 et le préfixe d'une route statique par défaut sont ::/0. Cela représente une adresse entièrement composée de zéros et une longueur de préfixe de zéro."
+  },
+  "q159": {
+    "questionFr": "Quelles sont deux caractéristiques de Cisco Express Forwarding (CEF) ? (Choisissez deux réponses.)",
+    "explanationFr": "Cisco Express Forwarding (CEF) construit une base d'informations de transfert (FIB, Forwarding Information Base) et une table de contiguïté (adjacency table) afin de pouvoir router les paquets plus rapidement que les méthodes traditionnelles de transfert de paquets."
+  },
+  "q160": {
+    "questionFr": "Quel terme décrit le rôle d'un commutateur Cisco dans le contrôle d'accès basé sur les ports 802.1X ?",
+    "explanationFr": "L'authentification basée sur les ports 802.1X définit des rôles spécifiques pour les équipements du réseau :\n- Client (Supplicant) : l'équipement qui demande l'accès aux services du LAN et du commutateur\n- Commutateur (Authenticator) : contrôle l'accès physique au réseau en fonction de l'état d'authentification du client\n- Serveur d'authentification : effectue l'authentification proprement dite du client"
+  },
+  "q161": {
+    "questionFr": "Quelle solution Cisco permet de prévenir les attaques par usurpation ARP (ARP spoofing) et par empoisonnement ARP (ARP poisoning) ?",
+    "explanationFr": "L'inspection ARP dynamique (DAI, Dynamic ARP Inspection) est une fonctionnalité de sécurité conçue pour atténuer les attaques par usurpation ARP (ARP spoofing) et par empoisonnement ARP (ARP poisoning). Elle fonctionne en interceptant toutes les requêtes et réponses ARP sur les ports non fiables et en vérifiant que chaque paquet possède une liaison adresse IP-adresse MAC valide. DAI s'appuie sur la table de liaison DHCP snooping pour identifier les adresses légitimes, et abandonne tout en journalisant les messages ARP non valides afin d'empêcher un acteur malveillant d'empoisonner les caches ARP d'autres équipements du réseau."
+  },
+  "q162": {
+    "questionFr": "Quel est un avantage de PVST+ ?",
+    "explanationFr": "PVST+ permet un équilibrage de charge optimal. Toutefois, cela s'obtient en configurant manuellement les commutateurs pour qu'ils soient élus ponts racines pour différents VLAN du réseau ; les ponts racines ne sont pas sélectionnés automatiquement. De plus, le maintien d'instances Spanning Tree distinctes pour chaque VLAN consomme davantage de bande passante et augmente l'utilisation du processeur (CPU) sur tous les commutateurs du réseau."
+  },
+  "q163": {
+    "questionFr": "Quel protocole ou quelle technologie utilise un routeur de secours (standby) pour reprendre la responsabilité du transfert de paquets en cas de défaillance du routeur actif ?",
+    "explanationFr": "HSRP (Hot Standby Router Protocol) est un protocole propriétaire Cisco conçu pour assurer la redondance de premier saut. Dans un groupe HSRP, un routeur est élu en tant qu'équipement actif pour transférer les paquets, tandis qu'un autre joue le rôle de routeur de secours (standby). Le rôle du routeur de secours consiste à surveiller l'état opérationnel du routeur actif et à reprendre immédiatement la responsabilité du transfert de paquets si le routeur actif tombe en panne, garantissant ainsi une haute disponibilité du réseau pour les hôtes."
+  },
+  "q164": {
+    "questionFr": "Quel est l'effet de la commande de configuration show ip dhcp snooping binding saisie sur un commutateur ?",
+    "explanationFr": "La commande show ip dhcp snooping binding permet d'afficher la table de liaison DHCP snooping. Cette table enregistre les associations (liaisons) entre les adresses MAC sources des équipements connectés sur des ports non fiables et les adresses IPv4 qui leur ont été attribuées par un serveur DHCP légitime. C'est un outil essentiel pour vérifier quels clients ont reçu des informations DHCP et elle sert de base de données critique pour d'autres fonctionnalités de sécurité telles que l'inspection ARP dynamique (DAI)."
+  },
+  "q165": {
+    "questionFr": "Quelle action se produit lorsque l'adresse MAC source d'une trame entrant dans un commutateur figure déjà dans la table d'adresses MAC ?",
+    "explanationFr": "Chaque trame entrant dans un commutateur est analysée afin de recueillir de nouvelles informations. Si l'adresse MAC source est déjà présente dans la table d'adresses MAC, le commutateur met simplement à jour le minuteur de rafraîchissement de cette entrée pour éviter qu'elle n'expire et ne soit supprimée. Si l'adresse existe dans la table mais apparaît sur un autre port, le commutateur met alors à jour l'entrée avec le nouveau numéro de port."
+  },
+  "q166": {
+    "questionFr": "Une petite maison d'édition dispose d'une architecture réseau telle que, lorsqu'une diffusion (broadcast) est envoyée sur le LAN, 200 équipements reçoivent cette diffusion. Comment l'administrateur réseau peut-il réduire le nombre d'équipements qui reçoivent le trafic de diffusion ?",
+    "explanationFr": "En divisant le grand réseau unique en deux réseaux plus petits, l'administrateur réseau crée deux domaines de diffusion plus restreints. Désormais, lorsqu'une diffusion est envoyée sur le réseau, elle n'est transmise qu'aux équipements situés sur le même LAN Ethernet. L'autre LAN ne recevra pas cette diffusion."
+  },
+  "q167": {
+    "questionFr": "Qu'est-ce qui définit une route d'hôte sur un routeur Cisco ?",
+    "explanationFr": "Une route d'hôte est une adresse IPv4 associée à un masque de 32 bits, ou une adresse IPv6 associée à un masque de 128 bits. Lorsqu'une interface active d'un routeur est configurée avec une adresse IPv4 ou IPv6, une route d'hôte locale est automatiquement ajoutée à la table de routage. Une route d'hôte est repérée par le code L dans la sortie de la table de routage. Pour les routes statiques IPv6, l'adresse du tronçon suivant (next-hop) peut être l'adresse link-local du routeur adjacent ; dans ce cas, vous devez spécifier le type d'interface et le numéro d'interface du routeur local."
+  },
+  "q168": {
+    "questionFr": "Quel autre élément est requis lors de la configuration d'une route statique IPv6 utilisant une adresse link-local comme tronçon suivant (next-hop) ?",
+    "explanationFr": "Lors de la configuration d'une route statique IPv6 avec une adresse link-local de tronçon suivant (next-hop), le routeur exige une route statique entièrement spécifiée, qui inclut à la fois l'adresse du tronçon suivant ainsi que le type et le numéro d'interface (interface de sortie). Cela est nécessaire car les adresses link-local ne sont uniques que sur une liaison spécifique et ne figurent pas dans la table de routage IPv6 ; par conséquent, il faut indiquer explicitement au routeur quelle interface utiliser pour atteindre ce voisin particulier. Si l'interface n'est pas spécifiée, la commande échoue, car l'adresse link-local du tronçon suivant pourrait théoriquement être valide sur plusieurs réseaux connectés au même routeur."
+  },
+  "q169": {
+    "questionFr": "Un technicien configure un réseau sans fil pour une petite entreprise à l'aide d'un routeur sans fil SOHO. Quelles sont les deux méthodes d'authentification utilisées si le routeur est configuré avec WPA2 ? (Choisissez deux réponses.)",
+    "explanationFr": "WPA2 propose deux modes d'authentification principaux : Personal (WPA2-PSK), qui utilise une clé prépartagée pour les environnements domestiques ou de petits bureaux, et Enterprise (WPA2-Enterprise), qui nécessite un serveur RADIUS pour l'authentification centralisée des utilisateurs via 802.1X. AES et TKIP sont des protocoles de chiffrement servant à protéger les données, et non des méthodes d'authentification en tant que telles, tandis que WEP est une ancienne norme obsolète distincte de WPA2."
+  },
+  "q170": {
+    "questionFr": "Quelle technique d'atténuation empêcherait des serveurs non autorisés de fournir de faux paramètres de configuration IPv6 aux clients ?",
+    "explanationFr": "DHCPv6 Guard est une fonctionnalité conçue pour empêcher les serveurs DHCPv6 non autorisés d'attribuer des adresses aux clients, de rediriger le trafic client ou d'épuiser le serveur DHCPv6 et de provoquer une attaque par déni de service (DoS). DHCPv6 Guard nécessite la configuration d'une politique en mode de configuration DHCP Guard et s'active interface par interface."
+  },
+  "q171": {
+    "questionFr": "Un PC a envoyé un message RS à un routeur IPv6 raccordé au même réseau. Quelles sont les deux informations que le routeur enverra au client ? (Choisissez deux réponses.)",
+    "explanationFr": "Le routeur fait partie du groupe IPv6 de tous les routeurs (all-routers) et a reçu le message RS. Il génère alors un message RA contenant le préfixe du réseau local et la longueur de préfixe (par exemple, 2001:db8:acad:1::/64)."
+  },
+  "q172": {
+    "questionFr": "Lors d'une conférence, les participants utilisent des ordinateurs portables pour se connecter au réseau. Lorsqu'un conférencier invité tente de se connecter au réseau, son ordinateur portable n'affiche aucun réseau sans fil disponible. Dans quel mode le point d'accès doit-il fonctionner ?",
+    "explanationFr": "Le mode actif (active) permet de configurer un point d'accès de sorte que les clients doivent connaître le SSID pour s'y connecter. Les points d'accès et les routeurs sans fil peuvent fonctionner en mode mixte (mixed), ce qui signifie que plusieurs normes sans fil sont prises en charge. Le mode ouvert (open) est un mode d'authentification d'un point d'accès qui n'a aucune incidence sur l'affichage des réseaux sans fil disponibles pour un client. Lorsqu'un point d'accès est configuré en mode passif (passive), le SSID est diffusé afin que le nom du réseau sans fil apparaisse dans la liste des réseaux disponibles pour les clients."
+  },
+  "q173": {
+    "questionFr": "Quels sont les trois composants combinés pour former un ID de pont (bridge ID) ?",
+    "explanationFr": "Les trois composants combinés pour former un ID de pont (bridge ID) sont la priorité de pont (bridge priority), l'ID système étendu (extended system ID) et l'adresse MAC."
+  },
+  "q174": {
+    "questionFr": "Sur la page Summary d'un Cisco 3504 WLC (Advanced > Summary), quel onglet permet à un administrateur réseau de configurer un WLAN particulier avec une politique WPA2 ?",
+    "explanationFr": "Pour configurer ou modifier les paramètres d'un WLAN particulier, y compris sa politique de sécurité WPA2, un administrateur réseau doit d'abord accéder à l'onglet WLANs depuis le menu principal du WLC. Une fois qu'un WLAN spécifique est sélectionné ou créé, l'administrateur peut accéder à son sous-onglet individuel Security pour activer WPA2 et définir les paramètres de chiffrement. L'onglet principal SECURITY sert aux configurations de sécurité globales, telles que la définition des serveurs RADIUS ou SNMP, plutôt qu'à la configuration de profils WLAN spécifiques."
+  }
+}

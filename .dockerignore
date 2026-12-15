@@ -1,0 +1,10 @@
+node_modules
+server/node_modules
+client/node_modules
+server/dist
+client/dist
+server/data/*.sqlite*
+server/data/.jwt_secret
+.git
+.env*
+scripts/__pycache__

@@ -1,0 +1,22 @@
+# Dépendances
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Builds générés
+server/dist/
+client/dist/
+
+# Base locale & secrets
+server/data/*.sqlite
+server/data/*.sqlite-wal
+server/data/*.sqlite-shm
+server/data/.jwt_secret
+.env
+.env.local
+
+# Python & OS
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
